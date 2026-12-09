@@ -1,96 +1,14 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Sparkles, ArrowUpRight, ArrowRight, CheckCircle2, X, ExternalLink } from "lucide-react";
 import { openCtaModal } from "@/components/CtaModal";
+import { CASE_STUDIES, CaseStudyItem } from "@/data/caseStudies";
 
-export interface CaseStudyItem {
-  id: string;
-  number: string;
-  title: string;
-  category: string;
-  desc: string;
-  fullDesc: string;
-  website: string;
-  image: string;
-  impact: string[];
-}
-
-export const CASE_STUDIES: CaseStudyItem[] = [
-  {
-    id: "naturalth-cosmetics",
-    number: "01",
-    title: "Naturalth Cosmetics",
-    category: "Beauty, Skincare & E-commerce",
-    desc: "A skincare e-commerce experience featuring nature-derived, peptide-powered skincare and innovative face ice therapy products, with a focus on product discovery and customer experience.",
-    fullDesc:
-      "A skincare e-commerce experience featuring nature-derived, peptide-powered skincare and innovative face ice therapy products, with a focus on intuitive product discovery and seamless customer experience.",
-    website: "https://naturalthcosmetics.com/",
-    image: "/case-studies/naturalth.jpg",
-    impact: ["Interactive Routine Quiz", "Visual Discovery Flow", "Recurring Subscription"],
-  },
-  {
-    id: "ayuronix",
-    number: "02",
-    title: "Ayuronix",
-    category: "Ayurvedic Wellness & E-commerce",
-    desc: "An online shopping platform for Himalayan Shilajit and Ayurvedic wellness products, bringing traditional ingredients and modern product presentation together.",
-    fullDesc:
-      "An online shopping platform for Himalayan Shilajit and Ayurvedic wellness products, bringing traditional ingredients and modern product presentation together with verified ingredient transparency and trust badges.",
-    website: "https://ayuronix.com/",
-    image: "/case-studies/ayuronix.jpg",
-    impact: ["Trust-Centered Funnels", "High-Converting Landers", "Automated Retention"],
-  },
-  {
-    id: "cattorini",
-    number: "03",
-    title: "Cattorini",
-    category: "Luxury Italian Footwear & Fashion",
-    desc: "A premium e-commerce experience for an Italian footwear brand, showcasing handcrafted men's, women's and kids' collections inspired by heritage, craftsmanship and timeless design.",
-    fullDesc:
-      "A premium e-commerce experience for an Italian footwear brand, showcasing handcrafted men's, women's and kids' collections inspired by heritage, craftsmanship and timeless design with elevated editorial styling.",
-    website: "https://cattoriniofficial.com/",
-    image: "/case-studies/cattorini.jpg",
-    impact: ["Luxury Editorial UX", "Global Multi-Currency", "Seamless Collection Filter"],
-  },
-  {
-    id: "consciento",
-    number: "04",
-    title: "Consciento",
-    category: "Organizational Psychology & Analytics",
-    desc: "A professional digital platform presenting science-based organizational psychology, psychological diagnostics, employee wellbeing solutions and data-driven workplace analytics.",
-    fullDesc:
-      "A professional digital platform presenting science-based organizational psychology, psychological diagnostics, employee wellbeing solutions and data-driven workplace analytics with enterprise security.",
-    website: "https://consciento.com/",
-    image: "/case-studies/consciento.jpg",
-    impact: ["Enterprise Lead Gen", "Interactive Diagnostic", "Data-First UX Architecture"],
-  },
-  {
-    id: "anthlete-nutrition",
-    number: "05",
-    title: "Anthlete Nutrition",
-    category: "Sports Nutrition & E-commerce",
-    desc: "A sports nutrition e-commerce platform showcasing performance supplements, protein bars, hydration products and athlete-focused nutrition solutions, with a seamless shopping experience.",
-    fullDesc:
-      "A sports nutrition e-commerce platform showcasing performance supplements, protein bars, hydration products and athlete-focused nutrition solutions, engineered with a seamless shopping experience and high-converting checkout flows.",
-    website: "https://anthletenutritions.com/",
-    image: "/case-studies/anthlete.jpg",
-    impact: ["High-Velocity Checkout", "Mobile-Optimized Store", "Sub-1s Page Load"],
-  },
-  {
-    id: "forestique",
-    number: "06",
-    title: "Forestique",
-    category: "Skincare & Beauty E-commerce",
-    desc: "A modern skincare storefront combining Ayurvedic ingredients with contemporary skincare science, featuring moisturizers, serums, sunscreens, cleansers and curated skincare kits.",
-    fullDesc:
-      "A modern skincare storefront combining Ayurvedic ingredients with contemporary skincare science, featuring moisturizers, serums, sunscreens, cleansers and curated skincare kits with frictionless mobile checkout.",
-    website: "https://forestique.co.in/",
-    image: "/case-studies/forestique.jpg",
-    impact: ["Custom Bundle Builder", "Blazing Fast Speed", "Social Proof Integration"],
-  },
-];
+export type { CaseStudyItem };
+export { CASE_STUDIES };
 
 export default function CaseStudiesSection() {
   const [selectedStudy, setSelectedStudy] = useState<CaseStudyItem | null>(null);
@@ -147,6 +65,16 @@ export default function CaseStudiesSection() {
         <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-3xl mx-auto mt-4 reveal-fade-up delay-100 leading-relaxed font-normal">
           From high-performance e-commerce stores to specialized business platforms, we design and develop digital experiences that help brands establish their presence, showcase their products and connect with their customers.
         </p>
+
+        <div className="mt-6 reveal-fade-up delay-100">
+          <Link
+            href="/case-studies"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-white border border-slate-200/90 text-[#101b96] hover:bg-[#101b96] hover:text-white hover:border-[#101b96] shadow-xs transition-all duration-200"
+          >
+            <span>Explore All Case Studies by Category</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
       </div>
 
       {/* ==================================================================== */}
