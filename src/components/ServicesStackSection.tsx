@@ -2,11 +2,13 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Maximize2, ChevronDown } from "lucide-react";
 import { openCtaModal } from "@/components/CtaModal";
 
 export interface ServicePreviewItem {
   number: string;
+  slug: string;
   title: string;
   shortTitle: string;
   desc: string;
@@ -19,47 +21,52 @@ export interface ServicePreviewItem {
 export const GROWTH_SERVICES: ServicePreviewItem[] = [
   {
     number: "01",
+    slug: "performance-marketing",
     title: "Performance Marketing & Paid Ads",
     shortTitle: "Performance Marketing",
     desc: "We construct data-driven ad campaigns across Google Search, Meta (Instagram & Facebook), YouTube, and LinkedIn. Every rupee of ad spend is measured on net pipeline revenue.",
     image: "/services/e5506b99-32d2-4538-bcf5-c1cec3ff9629.webp",
-    ctaHref: "/drift-audit",
+    ctaHref: "/services/performance-marketing",
     categoryTag: "PAID MEDIA & PPC",
   },
   {
     number: "02",
+    slug: "conversion-rate-optimization",
     title: "Conversion Rate Optimization (CRO)",
     shortTitle: "Conversion Optimization",
     desc: "We diagnose friction across your entire checkout and lead funnel. Through high-converting landing page engineering and multi-variant A/B copy tests, we turn more traffic into reliable revenue.",
     image: "/services/cro converstion rate optimization.webp",
-    ctaHref: "/drift-audit",
+    ctaHref: "/services/conversion-rate-optimization",
     categoryTag: "CRO & FUNNELS",
   },
   {
     number: "03",
+    slug: "technical-seo",
     title: "Technical SEO & Search Authority",
     shortTitle: "Technical SEO",
     desc: "Every customer who finds you on Google search is one you didn't pay a click for. Core Web Vitals audits, high-intent keyword capture, and authoritative backlink architectures for durable search dominance.",
     image: "/services/seo.webp",
-    ctaHref: "/drift-audit",
+    ctaHref: "/services/technical-seo",
     categoryTag: "ORGANIC SEARCH",
   },
   {
     number: "04",
+    slug: "brand-strategy",
     title: "Brand Positioning & Creative Engine",
     shortTitle: "Brand & Creative",
     desc: "Positioning, messaging, and viral short-form creative batches tested weekly. Deploy scroll-stopping hooks and high-converting copy that give customers an unmistakable reason to choose you.",
     image: "/services/brand postitoning.webp",
-    ctaHref: "/drift-audit",
+    ctaHref: "/services/brand-strategy",
     categoryTag: "CREATIVE & BRAND",
   },
   {
     number: "05",
+    slug: "ai-lead-crm-automation",
     title: "Autonomous AI & CRM Pipeline Velocity",
     shortTitle: "Autonomous AI & CRM",
     desc: "Speed to lead is everything. We integrate autonomous AI lead-qualification workflows, instant WhatsApp/SMS notification triggers, and unified attribution dashboards for zero human lag.",
     image: "/services/autonomus ai and crm.webp",
-    ctaHref: "/drift-audit",
+    ctaHref: "/services/ai-lead-crm-automation",
     categoryTag: "AI & AUTOMATION",
   },
 ];
@@ -71,38 +78,42 @@ export const FLAGSHIP_SERVICES = GROWTH_SERVICES;
 export const DEV_DESIGN_SERVICES: ServicePreviewItem[] = [
   {
     number: "06",
+    slug: "web-development",
     title: "Full-Stack Web & Next.js Applications",
     shortTitle: "Web Development",
     desc: "High-velocity web platforms engineered with Next.js, React, and TypeScript. Sub-second load speeds, SEO-optimized SSR/SSG rendering, and modular component architectures built to scale.",
     image: "/services/web developement.webp",
-    ctaHref: "/drift-audit",
+    ctaHref: "/services/web-development",
     categoryTag: "WEB ENGINEERING",
   },
   {
     number: "07",
+    slug: "ui-ux-design",
     title: "UI/UX Product Design & Systems",
     shortTitle: "UI/UX Design",
     desc: "Pixel-perfect user interfaces, interactive Figma prototypes, and cohesive multi-brand design systems. We turn intricate user journeys into fluid, delightful digital interactions that maximize retention.",
     image: "/services/ui ux.webp",
-    ctaHref: "/drift-audit",
+    ctaHref: "/services/ui-ux-design",
     categoryTag: "UI/UX PRODUCT DESIGN",
   },
   {
     number: "08",
+    slug: "aeo-geo-search-visibility",
     title: "AEO & GEO – AI Search Visibility",
     shortTitle: "AEO & GEO Search",
     desc: "Dominate Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO). We optimize entity schemas, brand knowledge graphs, and authoritative citations across OpenAI Search, Perplexity, and Google AI Overviews.",
     image: "/services/seo.webp",
-    ctaHref: "/drift-audit",
+    ctaHref: "/services/aeo-geo-search-visibility",
     categoryTag: "AI SEARCH & GEO",
   },
   {
     number: "09",
+    slug: "ecommerce-portals",
     title: "E-Commerce & Digital Storefronts",
     shortTitle: "E-Commerce Architecture",
     desc: "Custom headless Shopify and Next.js commerce stores. Instant search indexing, 1-click frictionless checkout, automated inventory sync, and multi-currency global payment gateways.",
     image: "/services/ecommere.webp",
-    ctaHref: "/drift-audit",
+    ctaHref: "/services/ecommerce-portals",
     categoryTag: "HEADLESS COMMERCE",
   },
 ];
@@ -339,17 +350,14 @@ export default function ServicesStackSection() {
                           <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
 
                           {/* Corner Expand Action Badge */}
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              openCtaModal(`Service_${item.shortTitle}`);
-                            }}
+                          <Link
+                            href={`/services/${item.slug}`}
+                            onClick={(e) => e.stopPropagation()}
                             className="absolute bottom-2.5 right-2.5 w-10 h-10 rounded-xl bg-neutral-950/80 backdrop-blur-md flex items-center justify-center text-white shadow-md border border-white/20 active:scale-95 transition-all"
                             title={`Explore ${item.title}`}
                           >
                             <Maximize2 className="w-4 h-4" />
-                          </button>
+                          </Link>
                         </div>
 
                         {/* Description */}
@@ -359,17 +367,14 @@ export default function ServicesStackSection() {
 
                         {/* Button Row */}
                         <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-white/10 flex items-center justify-between gap-3">
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              openCtaModal(`Service_${item.shortTitle}`);
-                            }}
+                          <Link
+                            href={`/services/${item.slug}`}
+                            onClick={(e) => e.stopPropagation()}
                             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-950 text-white font-semibold text-xs active:scale-95 transition-all shadow-sm"
                           >
                             <span>Explore {item.shortTitle}</span>
                             <ArrowRight className="w-3.5 h-3.5" />
-                          </button>
+                          </Link>
 
                           <span className="text-[10px] font-mono font-bold text-[#101b96] dark:text-[#93c5fd]">
                             {item.categoryTag}
@@ -399,14 +404,13 @@ export default function ServicesStackSection() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
 
                   {/* Corner Expand Action Badge */}
-                  <button
-                    type="button"
-                    onClick={() => openCtaModal(`Service_${activeGrowth.shortTitle}`)}
+                  <Link
+                    href={`/services/${activeGrowth.slug}`}
                     className="absolute bottom-3.5 right-3.5 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-neutral-950/80 backdrop-blur-md flex items-center justify-center text-white shadow-lg border border-white/20 hover:scale-105 active:scale-95 transition-all group/badge cursor-pointer"
                     title={`Explore ${activeGrowth.title}`}
                   >
                     <Maximize2 className="w-5 h-5 group-hover/badge:scale-110 transition-transform" />
-                  </button>
+                  </Link>
                 </div>
 
                 {/* Supporting Description Below Image */}
@@ -416,14 +420,13 @@ export default function ServicesStackSection() {
 
                 {/* Action Pill Button Below Description */}
                 <div className="mt-5 pt-4 border-t border-neutral-200 flex items-center justify-between gap-4">
-                  <button
-                    type="button"
-                    onClick={() => openCtaModal(`Service_${activeGrowth.shortTitle}`)}
+                  <Link
+                    href={`/services/${activeGrowth.slug}`}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-950 text-white font-semibold text-xs sm:text-sm hover:bg-neutral-800 active:scale-95 transition-all shadow-sm group/btn cursor-pointer"
                   >
                     <span>Explore {activeGrowth.shortTitle}</span>
                     <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-                  </button>
+                  </Link>
 
                   <span className="text-xs font-mono font-semibold text-[#101b96] dark:text-[#93c5fd]">
                     {activeGrowth.categoryTag}
@@ -474,14 +477,13 @@ export default function ServicesStackSection() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
 
                   {/* Corner Expand Action Badge */}
-                  <button
-                    type="button"
-                    onClick={() => openCtaModal(`Service_${activeDev.shortTitle}`)}
+                  <Link
+                    href={`/services/${activeDev.slug}`}
                     className="absolute bottom-3.5 right-3.5 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-neutral-950/80 backdrop-blur-md flex items-center justify-center text-white shadow-lg border border-white/20 hover:scale-105 active:scale-95 transition-all group/badge cursor-pointer"
                     title={`Explore ${activeDev.title}`}
                   >
                     <Maximize2 className="w-5 h-5 group-hover/badge:scale-110 transition-transform" />
-                  </button>
+                  </Link>
                 </div>
 
                 {/* Supporting Description Below Image */}
@@ -491,14 +493,13 @@ export default function ServicesStackSection() {
 
                 {/* Action Pill Button Below Description */}
                 <div className="mt-5 pt-4 border-t border-neutral-200 flex items-center justify-between gap-4">
-                  <button
-                    type="button"
-                    onClick={() => openCtaModal(`Service_${activeDev.shortTitle}`)}
+                  <Link
+                    href={`/services/${activeDev.slug}`}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-950 text-white font-semibold text-xs sm:text-sm hover:bg-neutral-800 active:scale-95 transition-all shadow-sm group/btn cursor-pointer"
                   >
                     <span>Explore {activeDev.shortTitle}</span>
                     <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-                  </button>
+                  </Link>
 
                   <span className="text-xs font-mono font-semibold text-[#101b96] dark:text-[#93c5fd]">
                     {activeDev.categoryTag}
@@ -576,17 +577,14 @@ export default function ServicesStackSection() {
                           <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
 
                           {/* Corner Expand Action Badge */}
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              openCtaModal(`Service_${item.shortTitle}`);
-                            }}
+                          <Link
+                            href={`/services/${item.slug}`}
+                            onClick={(e) => e.stopPropagation()}
                             className="absolute bottom-2.5 right-2.5 w-10 h-10 rounded-xl bg-neutral-950/80 backdrop-blur-md flex items-center justify-center text-white shadow-md border border-white/20 active:scale-95 transition-all"
                             title={`Explore ${item.title}`}
                           >
                             <Maximize2 className="w-4 h-4" />
-                          </button>
+                          </Link>
                         </div>
 
                         {/* Description */}
@@ -596,17 +594,14 @@ export default function ServicesStackSection() {
 
                         {/* Button Row */}
                         <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-white/10 flex items-center justify-between gap-3">
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              openCtaModal(`Service_${item.shortTitle}`);
-                            }}
+                          <Link
+                            href={`/services/${item.slug}`}
+                            onClick={(e) => e.stopPropagation()}
                             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-950 text-white font-semibold text-xs active:scale-95 transition-all shadow-sm"
                           >
                             <span>Explore {item.shortTitle}</span>
                             <ArrowRight className="w-3.5 h-3.5" />
-                          </button>
+                          </Link>
 
                           <span className="text-[10px] font-mono font-bold text-[#101b96] dark:text-[#93c5fd]">
                             {item.categoryTag}
