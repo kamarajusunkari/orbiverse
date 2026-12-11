@@ -46,6 +46,7 @@ export default function Navbar() {
     { name: "About", href: "#about" },
     { name: "Services", href: "#services" },
     { name: "Our Work", href: "#case-studies" },
+    { name: "Case Studies", href: "/case-studies" },
     { name: "Process", href: "#process" },
     { name: "FAQ", href: "#faq" },
   ];
@@ -99,15 +100,25 @@ export default function Navbar() {
                 : "border border-slate-200/70 bg-slate-50/70 backdrop-blur-md shadow-2xs"
             }`}
           >
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="px-3.5 xl:px-4 py-1.5 text-[15.5px] xl:text-[16.5px] font-semibold tracking-tight rounded-full transition-all duration-200 text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 cursor-pointer"
-              >
-                {link.name}
-              </a>
-            ))}
+            {navLinks.map((link) =>
+              link.href.startsWith("/") ? (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className="px-3.5 xl:px-4 py-1.5 text-[15.5px] xl:text-[16.5px] font-semibold tracking-tight rounded-full transition-all duration-200 text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 cursor-pointer whitespace-nowrap"
+                >
+                  {link.name}
+                </Link>
+              ) : (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className="px-3.5 xl:px-4 py-1.5 text-[15.5px] xl:text-[16.5px] font-semibold tracking-tight rounded-full transition-all duration-200 text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 cursor-pointer whitespace-nowrap"
+                >
+                  {link.name}
+                </a>
+              )
+            )}
           </div>
         </nav>
 
@@ -137,16 +148,27 @@ export default function Navbar() {
       {/* ================= MOBILE MENU DROPDOWN ================= */}
       {isMenuOpen && (
         <div className="max-w-[1400px] mx-auto pointer-events-auto mt-2 rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-2xl px-5 pt-3 pb-6 flex flex-col gap-2 shadow-xl">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setIsMenuOpen(false)}
-              className="text-base font-semibold py-2.5 px-4 rounded-xl text-slate-800 hover:text-[#101b96] hover:bg-slate-50 transition-colors"
-            >
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link) =>
+            link.href.startsWith("/") ? (
+              <Link
+                key={link.name}
+                href={link.href}
+                onClick={() => setIsMenuOpen(false)}
+                className="text-base font-semibold py-2.5 px-4 rounded-xl text-slate-800 hover:text-[#101b96] hover:bg-slate-50 transition-colors"
+              >
+                {link.name}
+              </Link>
+            ) : (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={() => setIsMenuOpen(false)}
+                className="text-base font-semibold py-2.5 px-4 rounded-xl text-slate-800 hover:text-[#101b96] hover:bg-slate-50 transition-colors"
+              >
+                {link.name}
+              </a>
+            )
+          )}
 
           <div className="pt-2 border-t border-slate-100">
             <button
