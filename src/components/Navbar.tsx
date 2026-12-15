@@ -100,8 +100,8 @@ export default function Navbar() {
       <div
         className={`max-w-[1400px] mx-auto pointer-events-auto rounded-2xl sm:rounded-full px-4 sm:px-6 py-1.5 sm:py-2 relative flex items-center justify-between transition-all duration-300 ${
           isScrolled
-            ? "bg-white/85 backdrop-blur-2xl border border-slate-200/90 shadow-[0_12px_32px_rgba(0,0,0,0.08),inset_0_1px_1px_rgba(255,255,255,0.8)]"
-            : "bg-white/70 backdrop-blur-xl border border-slate-200/60 shadow-xs"
+            ? "bg-white/65 backdrop-blur-2xl border border-white/60 shadow-[0_12px_36px_rgba(16,16,99,0.12),inset_0_1px_1px_rgba(255,255,255,0.9)]"
+            : "bg-white/50 backdrop-blur-2xl border border-white/50 shadow-[0_8px_32px_rgba(16,16,99,0.08),inset_0_1px_1px_rgba(255,255,255,0.8)]"
         }`}
       >
         {/* ================= LEFT: LOGO ================= */}
@@ -135,11 +135,7 @@ export default function Navbar() {
         >
           <div
             ref={dropdownRef}
-            className={`relative flex items-center rounded-full px-1.5 py-1 transition-all duration-300 ${
-              isScrolled
-                ? "border-0 bg-transparent"
-                : "border border-slate-200/70 bg-slate-50/70 backdrop-blur-md shadow-2xs"
-            }`}
+            className="relative flex items-center px-1.5 py-1 bg-transparent border-0 shadow-none"
           >
             {navLinks.map((link) =>
               link.hasDropdown ? (

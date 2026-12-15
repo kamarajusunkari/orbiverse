@@ -10,6 +10,7 @@ import {
   PhoneCall,
   RotateCcw,
   Send,
+  Sparkles,
   X,
 } from "lucide-react";
 
@@ -23,23 +24,35 @@ const INITIAL_MESSAGE: Message = {
   id: "welcome",
   role: "assistant",
   content:
-    "Hi! I'm Orbit AI. Ask me anything about our Paid Ads, CRO, SEO, AEO & GEO, Web Development, Pricing, or Case Studies.",
+    "Hi! I'm **Orbit AI**. Ask me anything about **Paid Ads, CRO, SEO, AEO & GEO, Web Development, or Pricing** — or tap a quick button below to get started!",
 };
 
 const QUICK_PROMPTS = [
-  "What services do you offer?",
-  "How does pricing work?",
-  "Show me your case studies",
-  "How does a Growth Plan work?",
+  { label: "Check My SEO Score", query: "How can I check my SEO score and site speed?" },
+  { label: "Free Growth Plan", query: "How does a custom Growth Plan / Drift Audit work?" },
+  { label: "Audit My Ad Spend", query: "How do you improve ROAS on Meta and Google Ads?" },
+  { label: "Web / Shopify Quote", query: "How does pricing work for a Next.js or Shopify website?" },
+  { label: "AEO & AI Search", query: "How do AEO & GEO get my brand cited in ChatGPT?" },
+  { label: "Case Studies", query: "Show me your case studies and client projects." },
 ];
 
-function renderRichContent(text: string, onNavigate: () => void) {
+function renderInlineTokens(text: string, onNavigate: () => void) {
   const tokenRegex =
-    /(\/(?:services(?:\/[a-z0-9-]+)?|case-studies|drift-audit|contact|faq|privacy-policy|terms-of-service)|\+91\s?79970\s?49099|hello@orbiverse\.co)/g;
+    /(\*\*[^*]+\*\*|\/(?:services(?:\/[a-z0-9-]+)?|case-studies|drift-audit|contact|faq|privacy-policy|terms-of-service)|\+91\s?79970\s?49099|hello@orbiverse\.co)/g;
   const parts = text.split(tokenRegex);
 
   return parts.map((part, idx) => {
     if (!part) return null;
+
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      const inner = part.slice(2, -2);
+      return (
+        <strong key={idx} className="font-bold text-slate-950">
+          {renderInlineTokens(inner, onNavigate)}
+        </strong>
+      );
+    }
+
     if (part.startsWith("/")) {
       return (
         <Link
@@ -52,6 +65,7 @@ function renderRichContent(text: string, onNavigate: () => void) {
         </Link>
       );
     }
+
     if (part.replace(/\s+/g, "") === "+917997049099") {
       return (
         <a
@@ -63,6 +77,7 @@ function renderRichContent(text: string, onNavigate: () => void) {
         </a>
       );
     }
+
     if (part === "hello@orbiverse.co") {
       return (
         <a
@@ -74,15 +89,64 @@ function renderRichContent(text: string, onNavigate: () => void) {
         </a>
       );
     }
+
     return <React.Fragment key={idx}>{part}</React.Fragment>;
   });
+}
+
+function renderFormattedMessage(text: string, onNavigate: () => void) {
+  const lines = text.split("\n");
+  const blocks: React.ReactNode[] = [];
+  let bulletBuffer: string[] = [];
+
+  const flushBullets = (keyPrefix: number) => {
+    if (bulletBuffer.length === 0) return;
+    blocks.push(
+      <ul key={`ul-${keyPrefix}`} className="my-1.5 space-y-1.5 pl-1">
+        {bulletBuffer.map((b, bIdx) => (
+          <li key={bIdx} className="flex items-start gap-2">
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#101063] flex-shrink-0" />
+            <span className="flex-1">{renderInlineTokens(b, onNavigate)}</span>
+          </li>
+        ))}
+      </ul>
+    );
+    bulletBuffer = [];
+  };
+
+  lines.forEach((rawLine, idx) => {
+    const trimmed = rawLine.trim();
+    if (!trimmed) {
+      flushBullets(idx);
+      return;
+    }
+
+    if (/^([-*•])\s+/.test(trimmed)) {
+      bulletBuffer.push(trimmed.replace(/^([-*•])\s+/, ""));
+    } else if (/^\d+\.\s+/.test(trimmed)) {
+      bulletBuffer.push(trimmed.replace(/^\d+\.\s+/, ""));
+    } else {
+      flushBullets(idx);
+      const cleanHeading = trimmed.replace(/^#{1,3}\s+/, "");
+      blocks.push(
+        <p key={`p-${idx}`} className={blocks.length > 0 ? "mt-2" : ""}>
+          {renderInlineTokens(cleanHeading, onNavigate)}
+        </p>
+      );
+    }
+  });
+
+  flushBullets(lines.length);
+  return <div className="space-y-1">{blocks}</div>;
 }
 
 export default function AiAssistantWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE]);
   const [input, setInput] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
+  const [isThinking, setIsThinking] = useState(false);
+  const [typingMessageId, setTypingMessageId] = useState<string | null>(null);
+  const [typedLength, setTypedLength] = useState(0);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   // Quick Callback Mini-Form state
@@ -94,12 +158,13 @@ export default function AiAssistantWidget() {
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const typingTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages, isLoading, isOpen, showCallbackForm]);
+  }, [messages, isThinking, typedLength, isOpen, showCallbackForm]);
 
   useEffect(() => {
     if (isOpen && !showCallbackForm) {
@@ -107,9 +172,34 @@ export default function AiAssistantWidget() {
     }
   }, [isOpen, showCallbackForm]);
 
+  useEffect(() => {
+    return () => {
+      if (typingTimerRef.current) clearInterval(typingTimerRef.current);
+    };
+  }, []);
+
+  const animateTypingReply = (msgId: string, fullText: string) => {
+    if (typingTimerRef.current) clearInterval(typingTimerRef.current);
+    setTypingMessageId(msgId);
+    setTypedLength(0);
+
+    let cursor = 0;
+    const step = Math.max(2, Math.ceil(fullText.length / 90));
+    typingTimerRef.current = setInterval(() => {
+      cursor += step;
+      if (cursor >= fullText.length) {
+        setTypedLength(fullText.length);
+        setTypingMessageId(null);
+        if (typingTimerRef.current) clearInterval(typingTimerRef.current);
+      } else {
+        setTypedLength(cursor);
+      }
+    }, 18);
+  };
+
   const sendMessage = async (textToSend?: string) => {
     const trimmed = (textToSend ?? input).trim();
-    if (!trimmed || isLoading) return;
+    if (!trimmed || isThinking || typingMessageId) return;
 
     const userMsg: Message = {
       id: `user-${Date.now()}`,
@@ -121,7 +211,7 @@ export default function AiAssistantWidget() {
     setMessages(nextMessages);
     if (!textToSend) setInput("");
     setShowCallbackForm(false);
-    setIsLoading(true);
+    setIsThinking(true);
 
     try {
       const res = await fetch("/api/chat", {
@@ -137,28 +227,33 @@ export default function AiAssistantWidget() {
       const data = await res.json();
       const replyText =
         data?.reply ||
-        "Explore /services or /case-studies, or call +91 79970 49099 for instant custom help.";
+        "Explore /services or /case-studies, or book your custom Growth Plan at /drift-audit with the **Orbiverse Team**!";
 
+      const assistantId = `assistant-${Date.now()}`;
+      setIsThinking(false);
       setMessages((prev) => [
         ...prev,
         {
-          id: `assistant-${Date.now()}`,
+          id: assistantId,
           role: "assistant",
           content: replyText,
         },
       ]);
+      animateTypingReply(assistantId, replyText);
     } catch {
+      const fallbackId = `fallback-${Date.now()}`;
+      const fallbackText =
+        "Let the **Orbiverse Team** build a custom solution for you! Book your Growth Plan at /drift-audit, visit /contact, or call +91 79970 49099.";
+      setIsThinking(false);
       setMessages((prev) => [
         ...prev,
         {
-          id: `fallback-${Date.now()}`,
+          id: fallbackId,
           role: "assistant",
-          content:
-            "For instant custom help, call or WhatsApp +91 79970 49099, email hello@orbiverse.co, or visit /contact.",
+          content: fallbackText,
         },
       ]);
-    } finally {
-      setIsLoading(false);
+      animateTypingReply(fallbackId, fallbackText);
     }
   };
 
@@ -188,23 +283,30 @@ export default function AiAssistantWidget() {
       setTimeout(() => {
         setShowCallbackForm(false);
         setCbSent(false);
+        const savedPhone = cbPhone.trim();
         setCbName("");
         setCbPhone("");
+        const confirmId = `cb-confirm-${Date.now()}`;
+        const confirmText = `**Callback Confirmed!** Our senior team will reach out to **${savedPhone}** shortly with your custom growth plan.`;
         setMessages((prev) => [
           ...prev,
           {
-            id: `cb-confirm-${Date.now()}`,
+            id: confirmId,
             role: "assistant",
-            content: `Got it! Our team will call ${cbPhone.trim()} shortly. For urgent help, you can also call +91 79970 49099 directly.`,
+            content: confirmText,
           },
         ]);
-      }, 1200);
+        animateTypingReply(confirmId, confirmText);
+      }, 1000);
     } finally {
       setCbSubmitting(false);
     }
   };
 
   const resetChat = () => {
+    if (typingTimerRef.current) clearInterval(typingTimerRef.current);
+    setTypingMessageId(null);
+    setIsThinking(false);
     setMessages([INITIAL_MESSAGE]);
     setInput("");
     setShowCallbackForm(false);
@@ -227,7 +329,7 @@ export default function AiAssistantWidget() {
         <div
           role="dialog"
           aria-label="Orbit AI Assistant"
-          className="mb-3.5 w-[calc(100vw-2.25rem)] sm:w-[400px] max-h-[78vh] bg-white border border-slate-200/90 rounded-3xl shadow-[0_24px_60px_rgba(16,16,99,0.22)] flex flex-col overflow-hidden"
+          className="mb-3.5 w-[calc(100vw-2.25rem)] sm:w-[410px] max-h-[80vh] bg-white border border-slate-200/90 rounded-3xl shadow-[0_24px_60px_rgba(16,16,99,0.22)] flex flex-col overflow-hidden"
         >
           {/* Header */}
           <div className="bg-[#101063] text-white px-5 py-4 flex items-center justify-between gap-3">
@@ -299,11 +401,11 @@ export default function AiAssistantWidget() {
               <span>Request Callback</span>
             </button>
             <Link
-              href="/contact"
+              href="/drift-audit"
               onClick={() => setIsOpen(false)}
               className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#101063] text-white text-[11px] font-bold whitespace-nowrap hover:bg-[#0b0b47] transition-colors"
             >
-              <span>Contact Form</span>
+              <span>Custom Growth Plan</span>
             </Link>
           </div>
 
@@ -367,81 +469,114 @@ export default function AiAssistantWidget() {
             ref={scrollRef}
             className="flex-1 overflow-y-auto px-4 py-4 space-y-3.5 bg-[#f8fafd]"
           >
-            {messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`flex ${
-                  msg.role === "user" ? "justify-end" : "justify-start"
-                }`}
-              >
+            {messages.map((msg) => {
+              const isCurrentlyTyping = typingMessageId === msg.id;
+              const displayContent = isCurrentlyTyping
+                ? msg.content.slice(0, typedLength)
+                : msg.content;
+
+              return (
                 <div
-                  className={`group relative max-w-[86%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed whitespace-pre-line ${
-                    msg.role === "user"
-                      ? "bg-[#101063] text-white rounded-br-md shadow-xs"
-                      : "bg-white text-slate-800 border border-[#B0E0E6] rounded-bl-md shadow-2xs"
+                  key={msg.id}
+                  className={`flex ${
+                    msg.role === "user" ? "justify-end" : "justify-start"
                   }`}
                 >
-                  {msg.role === "assistant"
-                    ? renderRichContent(msg.content, () => setIsOpen(false))
-                    : msg.content}
-
-                  {msg.role === "assistant" && msg.id !== "welcome" && (
-                    <button
-                      type="button"
-                      onClick={() => copyMessage(msg.id, msg.content)}
-                      title="Copy reply"
-                      aria-label="Copy reply"
-                      className="mt-2 flex items-center gap-1 text-[10px] font-semibold text-slate-400 hover:text-[#101063] transition-colors cursor-pointer"
-                    >
-                      {copiedId === msg.id ? (
-                        <>
-                          <Check className="w-3 h-3 text-emerald-600" />
-                          <span className="text-emerald-600">Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3 h-3" />
-                          <span>Copy</span>
-                        </>
-                      )}
-                    </button>
-                  )}
-                </div>
-              </div>
-            ))}
-
-            {/* Quick Prompts */}
-            {messages.length === 1 && !isLoading && (
-              <div className="pt-1 flex flex-wrap gap-1.5">
-                {QUICK_PROMPTS.map((q) => (
-                  <button
-                    key={q}
-                    type="button"
-                    onClick={() => sendMessage(q)}
-                    className="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white border border-slate-200 hover:border-[#101063] hover:bg-[#B0E0E6]/25 text-[#101063] transition-colors cursor-pointer"
+                  <div
+                    className={`group relative max-w-[88%] rounded-2xl px-4 py-3 text-xs sm:text-[13px] leading-relaxed ${
+                      msg.role === "user"
+                        ? "bg-[#101063] text-white rounded-br-md shadow-xs"
+                        : "bg-white text-slate-800 border border-[#B0E0E6] rounded-bl-md shadow-2xs"
+                    }`}
                   >
-                    {q}
-                  </button>
-                ))}
-              </div>
-            )}
+                    {msg.role === "assistant" ? (
+                      <>
+                        {renderFormattedMessage(displayContent, () =>
+                          setIsOpen(false)
+                        )}
+                        {isCurrentlyTyping && (
+                          <span className="inline-block w-1.5 h-3.5 bg-[#101063] ml-1 align-middle animate-pulse" />
+                        )}
+                      </>
+                    ) : (
+                      msg.content
+                    )}
 
-            {/* Loading Typing Indicator */}
-            {isLoading && (
+                    {msg.role === "assistant" &&
+                      msg.id !== "welcome" &&
+                      !isCurrentlyTyping && (
+                        <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-3">
+                          <button
+                            type="button"
+                            onClick={() => copyMessage(msg.id, msg.content)}
+                            title="Copy reply"
+                            aria-label="Copy reply"
+                            className="flex items-center gap-1 text-[10px] font-semibold text-slate-400 hover:text-[#101063] transition-colors cursor-pointer"
+                          >
+                            {copiedId === msg.id ? (
+                              <>
+                                <Check className="w-3 h-3 text-emerald-600" />
+                                <span className="text-emerald-600">Copied</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="w-3 h-3" />
+                                <span>Copy</span>
+                              </>
+                            )}
+                          </button>
+                          <Link
+                            href="/drift-audit"
+                            onClick={() => setIsOpen(false)}
+                            className="inline-flex items-center gap-1 text-[10px] font-bold text-[#101063] hover:underline"
+                          >
+                            <span>Get Custom Plan</span>
+                            <ArrowRight className="w-3 h-3" />
+                          </Link>
+                        </div>
+                      )}
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* Thinking Animation */}
+            {isThinking && (
               <div className="flex justify-start">
-                <div className="bg-white border border-[#B0E0E6] rounded-2xl rounded-bl-md px-4 py-3 flex items-center gap-1.5 shadow-2xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#101063] animate-bounce [animation-delay:-0.3s]" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#101063] animate-bounce [animation-delay:-0.15s]" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#101063] animate-bounce" />
+                <div className="bg-white border border-[#B0E0E6] rounded-2xl rounded-bl-md px-4 py-3 flex items-center gap-2.5 shadow-2xs">
+                  <Sparkles className="w-3.5 h-3.5 text-[#101063] animate-spin" />
+                  <span className="text-xs font-semibold text-[#101063]">
+                    Orbit AI is thinking
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#101063] animate-bounce [animation-delay:-0.3s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#101063] animate-bounce [animation-delay:-0.15s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#101063] animate-bounce" />
+                  </span>
                 </div>
               </div>
             )}
           </div>
 
+          {/* Pre-built Quick Prompt Chips (always available above input) */}
+          <div className="px-3 pt-2.5 pb-1.5 bg-white border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            {QUICK_PROMPTS.map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                disabled={isThinking || Boolean(typingMessageId)}
+                onClick={() => sendMessage(item.query)}
+                className="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#f8fafd] border border-slate-200 hover:border-[#101063] hover:bg-[#B0E0E6]/25 text-[#101063] whitespace-nowrap transition-colors cursor-pointer disabled:opacity-50"
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
           {/* Input Bar */}
           <form
             onSubmit={handleSubmit}
-            className="p-3 bg-white border-t border-slate-200/80 flex items-center gap-2"
+            className="p-3 bg-white flex items-center gap-2"
           >
             <input
               ref={inputRef}
@@ -453,7 +588,7 @@ export default function AiAssistantWidget() {
             />
             <button
               type="submit"
-              disabled={!input.trim() || isLoading}
+              disabled={!input.trim() || isThinking || Boolean(typingMessageId)}
               aria-label="Send message"
               className="w-9 h-9 rounded-full bg-[#101063] hover:bg-[#0b0b47] disabled:opacity-45 text-white flex items-center justify-center flex-shrink-0 transition-all cursor-pointer"
             >
@@ -465,11 +600,11 @@ export default function AiAssistantWidget() {
           <div className="px-4 py-2 bg-[#f8fafd] border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <span>Powered by Orbit AI</span>
             <Link
-              href="/drift-audit"
+              href="/contact"
               onClick={() => setIsOpen(false)}
               className="inline-flex items-center gap-1 font-bold text-[#101063] hover:underline"
             >
-              <span>Growth Plan</span>
+              <span>Talk to Our Team</span>
               <ArrowRight className="w-3 h-3" />
             </Link>
           </div>

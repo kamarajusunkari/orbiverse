@@ -5,10 +5,8 @@ import Image from "next/image";
 import { openCtaModal } from "@/components/CtaModal";
 
 export default function HeroSection() {
-  const [preloadPct, setPreloadPct] = useState(0);
   const [isPreloadComplete, setIsPreloadComplete] = useState(false);
   const [isPreloadLeaving, setIsPreloadLeaving] = useState(false);
-  const [showCounter, setShowCounter] = useState(true);
   const [isLogoDocked, setIsLogoDocked] = useState(false);
   const [isLogoSettled, setIsLogoSettled] = useState(false);
   const [isIntroReady, setIsIntroReady] = useState(false);
@@ -59,15 +57,9 @@ export default function HeroSection() {
   }, []);
 
   useEffect(() => {
-    // Smooth ticker from 0% to 100% over ~2600ms
-    const startTime = performance.now();
-    const duration = 2600;
-    let animFrame: number;
-
     const finish = () => {
       if (hasFinishedRef.current) return;
       hasFinishedRef.current = true;
-      setPreloadPct(100);
 
       // Measure exact header logo dock location dynamically
       const dockEl = document.getElementById("header-logo-dock");
@@ -91,7 +83,7 @@ export default function HeroSection() {
       setIsPreloadLeaving(true);
       setIsLogoDocked(true);
 
-      // Notify Navbar and page that preloader finished and experience enters
+      // Notify Navbar and page that intro logo is docking
       if (typeof window !== "undefined") {
         window.dispatchEvent(new CustomEvent("orbiverse:intro-ready"));
         document.body.classList.add("intro-ready");
@@ -99,85 +91,37 @@ export default function HeroSection() {
       }
       setIsIntroReady(true);
 
-      // Counter fades out with blur (600ms)
-      setTimeout(() => {
-        setShowCounter(false);
-      }, 600);
-
-      // Logo glides to navbar position over 1250ms, then settles
+      // Logo glides to navbar position, then settles cleanly
       setTimeout(() => {
         setIsLogoSettled(true);
         setIsPreloadComplete(true);
         if (typeof window !== "undefined") {
           window.dispatchEvent(new CustomEvent("orbiverse:logo-settled"));
         }
-      }, 1300);
+      }, 1150);
     };
 
-    const tick = (now: number) => {
-      if (hasFinishedRef.current) return;
-      const elapsed = now - startTime;
-      const progress = Math.min(1, elapsed / duration);
-      // Easing for a smooth, natural count
-      const eased =
-        progress < 0.5
-          ? 2 * progress * progress
-          : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-      const val = Math.min(99, Math.floor(eased * 100));
-      setPreloadPct(val);
-
-      if (progress < 1) {
-        animFrame = requestAnimationFrame(tick);
-      } else {
-        finish();
-      }
-    };
-
-    animFrame = requestAnimationFrame(tick);
+    const timer = setTimeout(finish, 450);
 
     return () => {
-      cancelAnimationFrame(animFrame);
+      clearTimeout(timer);
     };
   }, []);
 
   return (
     <>
       {/* ==================================================================== */}
-      {/* 1. INTRO PRELOADER (WHITE BG) WITH LOGO & 0-100% COUNTER + BAR      */}
+      {/* 1. LOGO-ONLY INTRO BACKDROP (NO LOADBAR OR COUNTER)                  */}
       {/* ==================================================================== */}
       {!isPreloadComplete && (
         <div
-          className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-white transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-white transition-opacity duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             isPreloadLeaving ? "opacity-0 pointer-events-none" : "opacity-100"
           }`}
-          aria-label="Loading Orbiverse"
+          aria-label="Orbiverse Intro"
         >
           {/* Subtle celestial soft-blue ambient glow */}
           <div className="absolute w-[520px] h-[520px] rounded-full bg-[#101063]/8 blur-[140px] pointer-events-none" />
-
-          {/* Counter and Glowing Progress Bar */}
-          {showCounter && (
-            <div
-              className={`relative z-10 flex flex-col items-center mt-48 sm:mt-56 transition-all duration-500 ${
-                isLogoDocked ? "animate-preload-count-out" : ""
-              }`}
-              aria-live="polite"
-            >
-              {/* Percentage Counter (0% -> 100%) in crisp dark text */}
-              <div className="flex items-baseline font-mono text-3xl sm:text-4xl font-semibold text-neutral-900 tracking-tight">
-                <span>{preloadPct}</span>
-                <span className="text-xl sm:text-2xl text-neutral-400 ml-1">%</span>
-              </div>
-
-              {/* Glowing Neon Progress Bar */}
-              <div className="w-60 sm:w-72 h-2 bg-neutral-200/90 rounded-full overflow-hidden mt-3.5 border border-neutral-300/80 p-[1px] shadow-xs">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#101063] via-[#2563eb] to-[#3b82f6] transition-all duration-75 ease-out shadow-[0_0_12px_rgba(37,99,235,0.7)]"
-                  style={{ width: `${preloadPct}%` }}
-                />
-              </div>
-            </div>
-          )}
         </div>
       )}
 
