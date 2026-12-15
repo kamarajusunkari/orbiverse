@@ -153,7 +153,7 @@ export default function HeroSection() {
           aria-label="Loading Orbiverse"
         >
           {/* Subtle celestial soft-blue ambient glow */}
-          <div className="absolute w-[520px] h-[520px] rounded-full bg-[#101b96]/8 blur-[140px] pointer-events-none" />
+          <div className="absolute w-[520px] h-[520px] rounded-full bg-[#101063]/8 blur-[140px] pointer-events-none" />
 
           {/* Counter and Glowing Progress Bar */}
           {showCounter && (
@@ -172,7 +172,7 @@ export default function HeroSection() {
               {/* Glowing Neon Progress Bar */}
               <div className="w-60 sm:w-72 h-2 bg-neutral-200/90 rounded-full overflow-hidden mt-3.5 border border-neutral-300/80 p-[1px] shadow-xs">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#101b96] via-[#2563eb] to-[#3b82f6] transition-all duration-75 ease-out shadow-[0_0_12px_rgba(37,99,235,0.7)]"
+                  className="h-full rounded-full bg-gradient-to-r from-[#101063] via-[#2563eb] to-[#3b82f6] transition-all duration-75 ease-out shadow-[0_0_12px_rgba(37,99,235,0.7)]"
                   style={{ width: `${preloadPct}%` }}
                 />
               </div>
@@ -268,7 +268,7 @@ export default function HeroSection() {
           >
             {/* BADGE: ● Performance-led growth agency */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-slate-300 bg-white/80 text-[13px] sm:text-[13.5px] font-semibold text-slate-700 mb-5 sm:mb-7 animate-fade-in-up backdrop-blur-md shadow-2xs">
-              <span className="w-2 h-2 rounded-full bg-[#101b96]" />
+              <span className="w-2 h-2 rounded-full bg-[#101063]" />
               <span>Performance-led growth agency</span>
             </div>
 
@@ -277,7 +277,7 @@ export default function HeroSection() {
               <span className="block text-center text-slate-950 mx-auto w-full">
                 Your marketing is drifting.
               </span>
-              <span className="inline-flex items-center justify-center flex-wrap sm:flex-nowrap gap-x-2 text-[#101b96] mt-1.5 sm:mt-2.5 text-center mx-auto">
+              <span className="inline-flex items-center justify-center flex-wrap sm:flex-nowrap gap-x-2 text-[#101063] mt-1.5 sm:mt-2.5 text-center mx-auto">
                 <span>We bring it into </span>
                 <span className="relative inline-block">
                   <span className="relative z-10">orbit.</span>
@@ -292,7 +292,7 @@ export default function HeroSection() {
                   >
                     <defs>
                       <linearGradient id="orbitTrackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#101b96" stopOpacity="0.85" />
+                        <stop offset="0%" stopColor="#101063" stopOpacity="0.85" />
                         <stop offset="35%" stopColor="#2563eb" stopOpacity="0.45" />
                         <stop offset="70%" stopColor="#3b82f6" stopOpacity="0.9" />
                         <stop offset="100%" stopColor="#1d4ed8" stopOpacity="0.6" />
@@ -361,7 +361,7 @@ export default function HeroSection() {
                         path="M 236 50 C 236 74 186 92 125 92 C 60 92 14 74 14 50 C 14 26 62 8 125 8 C 188 8 234 26 235 48"
                       />
                       <circle r="10" fill="#93c5fd" opacity="0.35" filter="url(#satelliteGlow)" />
-                      <circle r="4.6" fill="#101b96" />
+                      <circle r="4.6" fill="#101063" />
                       <circle r="2.2" fill="#ffffff" />
                     </g>
                   </svg>
@@ -374,7 +374,7 @@ export default function HeroSection() {
               Your ads, SEO and social each report a win, but sales stay flat.{" "}
               <br className="hidden sm:inline" />
               We run every channel as one team, measured on one number:{" "}
-              <strong className="font-extrabold text-slate-950 underline decoration-[#101b96]/40 decoration-2 underline-offset-4">
+              <strong className="font-extrabold text-slate-950 underline decoration-[#101063]/40 decoration-2 underline-offset-4">
                 your revenue.
               </strong>
             </p>
@@ -384,14 +384,14 @@ export default function HeroSection() {
               <button
                 type="button"
                 onClick={() => openCtaModal("Hero")}
-                className="inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-[#101b96] hover:bg-[#0c1575] text-white font-bold text-[15.5px] sm:text-base shadow-[0_4px_16px_rgba(16,27,150,0.25)] hover:shadow-[0_6px_22px_rgba(16,27,150,0.35)] transition-all duration-200 active:scale-[0.99] cursor-pointer"
+                className="inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-[#101063] hover:bg-[#0b0b47] text-white font-bold text-[15.5px] sm:text-base shadow-[0_4px_16px_rgba(16,27,150,0.25)] hover:shadow-[0_6px_22px_rgba(16,27,150,0.35)] transition-all duration-200 active:scale-[0.99] cursor-pointer"
               >
                 Get your free Drift Audit
               </button>
 
               <a
                 href="#about"
-                className="inline-flex items-center gap-1.5 text-slate-800 font-semibold text-[15.5px] sm:text-base hover:text-[#101b96] transition-colors group cursor-pointer px-3 py-2"
+                className="inline-flex items-center gap-1.5 text-slate-800 font-semibold text-[15.5px] sm:text-base hover:text-[#101063] transition-colors group cursor-pointer px-3 py-2"
               >
                 <span>See how it works</span>
                 <span className="group-hover:translate-y-0.5 transition-transform text-lg">

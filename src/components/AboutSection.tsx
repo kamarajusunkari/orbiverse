@@ -246,7 +246,7 @@ export default function AboutSection() {
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0a0f29] hover:bg-[#131c4b] text-white text-sm font-semibold transition-all shadow-sm hover:shadow-lg hover:scale-[1.03] active:scale-[0.98] group cursor-pointer"
               >
                 <span>Learn More</span>
-                <ArrowUpRight className="w-4 h-4 text-[#84cc16] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:scale-115 transition-all duration-300" />
+                <ArrowUpRight className="w-4 h-4 text-[#B0E0E6] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:scale-115 transition-all duration-300" />
               </button>
 
               <div className="relative">
@@ -319,7 +319,7 @@ export default function AboutSection() {
           {/* CARD 3: 25+ Growth Specialists */}
           <div
             ref={card4Ref}
-            className={`col-span-1 rounded-2xl sm:rounded-3xl p-4 sm:p-7 flex flex-col justify-between min-h-[190px] xs:min-h-[220px] sm:min-h-[290px] bg-[#fefce8] dark:bg-[#232011] border border-[#fef08a]/70 dark:border-[#713f12]/50 shadow-xs hover:shadow-xl hover:-translate-y-2 hover:border-amber-300 dark:hover:border-amber-600 hover:bg-[#fef9c3] dark:hover:bg-[#2b2413] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group cursor-pointer ${
+            className={`col-span-1 rounded-2xl sm:rounded-3xl p-4 sm:p-7 flex flex-col justify-between min-h-[190px] xs:min-h-[220px] sm:min-h-[290px] bg-[#B0E0E6]/30 border border-[#B0E0E6] shadow-xs hover:shadow-xl hover:-translate-y-2 hover:bg-[#B0E0E6]/45 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group cursor-pointer ${
               card4Entered
                 ? "opacity-100 translate-y-0 scale-100"
                 : "opacity-0 translate-y-16 sm:translate-y-20 scale-[0.95]"
@@ -327,10 +327,10 @@ export default function AboutSection() {
             style={{ transitionDelay: !isMobile && hasEntered ? "370ms" : "0ms" }}
           >
             <div>
-              <div className="text-3xl xs:text-4xl sm:text-5xl font-black text-neutral-900 dark:text-white tracking-tight group-hover:text-amber-600 dark:group-hover:text-amber-400 group-hover:scale-105 inline-block origin-left transition-all duration-300">
+              <div className="text-3xl xs:text-4xl sm:text-5xl font-black text-black tracking-tight group-hover:text-[#101063] group-hover:scale-105 inline-block origin-left transition-all duration-300">
                 <AnimatedCounter target={25} start={card4Entered || hasEntered} />
               </div>
-              <div className="text-xs xs:text-sm sm:text-[15px] font-bold text-[#2563eb] dark:text-[#60a5fa] mt-1 sm:mt-1.5 group-hover:tracking-wide transition-all duration-300">
+              <div className="text-xs xs:text-sm sm:text-[15px] font-bold text-[#101063] mt-1 sm:mt-1.5 group-hover:tracking-wide transition-all duration-300">
                 Growth Specialists
               </div>
             </div>
@@ -345,7 +345,7 @@ export default function AboutSection() {
             ref={card5Ref}
             type="button"
             onClick={() => openCtaModal("AboutCard5")}
-            className={`col-span-2 lg:col-span-1 rounded-2xl sm:rounded-3xl p-4 sm:p-7 flex flex-col justify-between text-left min-h-[190px] xs:min-h-[220px] sm:min-h-[290px] bg-[#1e40af] border border-[#1d4ed8] shadow-sm hover:shadow-[0_20px_45px_rgba(30,64,175,0.45)] hover:-translate-y-2 hover:border-blue-400 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] text-white group cursor-pointer ${
+            className={`col-span-2 lg:col-span-1 rounded-2xl sm:rounded-3xl p-4 sm:p-7 flex flex-col justify-between text-left min-h-[190px] xs:min-h-[220px] sm:min-h-[290px] bg-[#101063] border border-[#101063] shadow-sm hover:shadow-[0_20px_45px_rgba(16,16,99,0.4)] hover:-translate-y-2 hover:border-[#B0E0E6] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] text-white group cursor-pointer ${
               card5Entered
                 ? "opacity-100 translate-y-0 scale-100"
                 : "opacity-0 translate-y-16 sm:translate-y-20 scale-[0.95]"
@@ -363,9 +363,9 @@ export default function AboutSection() {
             </div>
 
             <div className="mt-3 sm:mt-6">
-              <div className="text-sm xs:text-base sm:text-2xl font-black text-[#facc15] group-hover:text-yellow-300 leading-tight tracking-tight flex items-center gap-1 transition-colors duration-300">
+              <div className="text-sm xs:text-base sm:text-2xl font-black text-[#B0E0E6] group-hover:text-white leading-tight tracking-tight flex items-center gap-1 transition-colors duration-300">
                 <span>Get Started</span>
-                <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-300 opacity-80 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />
+                <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 text-[#B0E0E6] opacity-90 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />
               </div>
               <p className="text-[11px] xs:text-xs sm:text-[13px] text-blue-100/90 leading-tight sm:leading-relaxed mt-1 sm:mt-2.5">
                 Launch your sprint with executive guidance.

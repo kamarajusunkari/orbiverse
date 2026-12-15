@@ -251,7 +251,7 @@ export default function ServicesStackSection() {
           {/* Section Main Header: Contact Now CTA */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-16 pb-6 sm:pb-8 border-b border-neutral-200 dark:border-white/10">
             <div className="reveal-fade-right">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-blue-50 text-[#101b96] border border-blue-200/60 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800/50 mb-3">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-blue-50 text-[#101063] border border-blue-200/60 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800/50 mb-3">
                 GROWTH &amp; PERFORMANCE MARKETING
               </div>
               <h2 className="font-heading font-black tracking-[-0.03em] text-3xl sm:text-4xl lg:text-[46px] text-neutral-950 dark:text-white leading-[1.14]">
@@ -303,7 +303,7 @@ export default function ServicesStackSection() {
                         <span
                           className={`font-mono text-xl sm:text-3xl font-bold tracking-tight transition-colors duration-300 w-8 sm:w-12 flex-shrink-0 ${
                             isActive
-                              ? "text-[#101b96] dark:text-[#60a5fa]"
+                              ? "text-[#101063] dark:text-[#60a5fa]"
                               : "text-neutral-400 dark:text-neutral-500 group-hover:text-neutral-600 dark:group-hover:text-neutral-300"
                           }`}
                         >
@@ -324,7 +324,7 @@ export default function ServicesStackSection() {
 
                       {/* Mobile Chevron Toggle Indicator */}
                       <span className="lg:hidden text-neutral-400 flex-shrink-0 transition-transform duration-300">
-                        <ChevronDown className={`w-5 h-5 transition-transform duration-300 ${isActive ? "rotate-180 text-[#101b96]" : ""}`} />
+                        <ChevronDown className={`w-5 h-5 transition-transform duration-300 ${isActive ? "rotate-180 text-[#101063]" : ""}`} />
                       </span>
                     </div>
 
@@ -376,7 +376,7 @@ export default function ServicesStackSection() {
                             <ArrowRight className="w-3.5 h-3.5" />
                           </Link>
 
-                          <span className="text-[10px] font-mono font-bold text-[#101b96] dark:text-[#93c5fd]">
+                          <span className="text-[10px] font-mono font-bold text-[#101063] dark:text-[#93c5fd]">
                             {item.categoryTag}
                           </span>
                         </div>
@@ -428,7 +428,7 @@ export default function ServicesStackSection() {
                     <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                   </Link>
 
-                  <span className="text-xs font-mono font-semibold text-[#101b96] dark:text-[#93c5fd]">
+                  <span className="text-xs font-mono font-semibold text-[#101063] dark:text-[#93c5fd]">
                     {activeGrowth.categoryTag}
                   </span>
                 </div>
@@ -442,7 +442,7 @@ export default function ServicesStackSection() {
           {/* CATEGORY DIVIDER & SUB-HEADER: DEVELOPMENT & PRODUCT DESIGN       */}
           {/* ================================================================ */}
           <div className="mt-20 sm:mt-28 mb-10 sm:mb-16 pt-12 sm:pt-16 border-t border-neutral-200 dark:border-white/10 reveal-fade-up">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-blue-50 text-[#101b96] border border-blue-200/60 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800/50 mb-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-blue-50 text-[#101063] border border-blue-200/60 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800/50 mb-3">
               DEVELOPMENT &amp; PRODUCT DESIGN
             </div>
             <h3 className="font-heading font-black tracking-[-0.03em] text-2xl sm:text-3xl lg:text-[40px] text-neutral-950 dark:text-white leading-[1.18]">
@@ -501,7 +501,7 @@ export default function ServicesStackSection() {
                     <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                   </Link>
 
-                  <span className="text-xs font-mono font-semibold text-[#101b96] dark:text-[#93c5fd]">
+                  <span className="text-xs font-mono font-semibold text-[#101063] dark:text-[#93c5fd]">
                     {activeDev.categoryTag}
                   </span>
                 </div>
@@ -531,7 +531,7 @@ export default function ServicesStackSection() {
                         <span
                           className={`font-mono text-xl sm:text-3xl font-bold tracking-tight transition-colors duration-300 w-8 sm:w-12 flex-shrink-0 ${
                             isActive
-                              ? "text-[#101b96] dark:text-[#60a5fa]"
+                              ? "text-[#101063] dark:text-[#60a5fa]"
                               : "text-neutral-400 dark:text-neutral-500 group-hover:text-neutral-600 dark:group-hover:text-neutral-300"
                           }`}
                         >
@@ -552,7 +552,7 @@ export default function ServicesStackSection() {
 
                       {/* Mobile Chevron Toggle Indicator */}
                       <span className="lg:hidden text-neutral-400 flex-shrink-0 transition-transform duration-300">
-                        <ChevronDown className={`w-5 h-5 transition-transform duration-300 ${isActive ? "rotate-180 text-[#101b96]" : ""}`} />
+                        <ChevronDown className={`w-5 h-5 transition-transform duration-300 ${isActive ? "rotate-180 text-[#101063]" : ""}`} />
                       </span>
                     </div>
 
@@ -603,7 +603,7 @@ export default function ServicesStackSection() {
                             <ArrowRight className="w-3.5 h-3.5" />
                           </Link>
 
-                          <span className="text-[10px] font-mono font-bold text-[#101b96] dark:text-[#93c5fd]">
+                          <span className="text-[10px] font-mono font-bold text-[#101063] dark:text-[#93c5fd]">
                             {item.categoryTag}
                           </span>
                         </div>

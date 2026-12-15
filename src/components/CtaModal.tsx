@@ -107,7 +107,7 @@ export default function CtaModal() {
       {/* Modal Card */}
       <div className="relative w-full max-w-xl bg-white text-slate-900 rounded-3xl shadow-[0_25px_70px_rgba(16,27,150,0.28)] border border-slate-200 overflow-hidden z-10 transition-all duration-300 transform scale-100 my-auto">
         {/* Top Gradient Accent Line */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-[#101b96] via-[#2563eb] to-[#7042f8]" />
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#101063] via-[#2563eb] to-[#7042f8]" />
 
         {/* Close Button */}
         <button
@@ -124,8 +124,8 @@ export default function CtaModal() {
             <>
               {/* Header */}
               <div className="text-center sm:text-left mb-6">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-[#101b96] text-xs font-bold mb-3 shadow-2xs">
-                  <span className="w-2 h-2 rounded-full bg-[#101b96] animate-pulse" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-[#101063] text-xs font-bold mb-3 shadow-2xs">
+                  <span className="w-2 h-2 rounded-full bg-[#101063] animate-pulse" />
                   <span>Limited March Audit Spots (Only 3 Left)</span>
                 </div>
 
@@ -155,7 +155,7 @@ export default function CtaModal() {
                       onChange={(e) =>
                         setFormData({ ...formData, name: e.target.value })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#101b96] focus:ring-2 focus:ring-[#101b96]/15 outline-none text-sm text-slate-900 bg-white placeholder:text-slate-400 font-medium transition-all"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#101063] focus:ring-2 focus:ring-[#101063]/15 outline-none text-sm text-slate-900 bg-white placeholder:text-slate-400 font-medium transition-all"
                     />
                   </div>
 
@@ -171,7 +171,7 @@ export default function CtaModal() {
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#101b96] focus:ring-2 focus:ring-[#101b96]/15 outline-none text-sm text-slate-900 bg-white placeholder:text-slate-400 font-medium transition-all"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#101063] focus:ring-2 focus:ring-[#101063]/15 outline-none text-sm text-slate-900 bg-white placeholder:text-slate-400 font-medium transition-all"
                     />
                   </div>
                 </div>
@@ -189,7 +189,7 @@ export default function CtaModal() {
                       onChange={(e) =>
                         setFormData({ ...formData, phone: e.target.value })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#101b96] focus:ring-2 focus:ring-[#101b96]/15 outline-none text-sm text-slate-900 bg-white placeholder:text-slate-400 font-medium transition-all"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#101063] focus:ring-2 focus:ring-[#101063]/15 outline-none text-sm text-slate-900 bg-white placeholder:text-slate-400 font-medium transition-all"
                     />
                   </div>
 
@@ -205,7 +205,7 @@ export default function CtaModal() {
                       onChange={(e) =>
                         setFormData({ ...formData, website: e.target.value })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#101b96] focus:ring-2 focus:ring-[#101b96]/15 outline-none text-sm text-slate-900 bg-white placeholder:text-slate-400 font-medium transition-all"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#101063] focus:ring-2 focus:ring-[#101063]/15 outline-none text-sm text-slate-900 bg-white placeholder:text-slate-400 font-medium transition-all"
                     />
                   </div>
                 </div>
@@ -220,7 +220,7 @@ export default function CtaModal() {
                       onChange={(e) =>
                         setFormData({ ...formData, spend: e.target.value })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#101b96] focus:ring-2 focus:ring-[#101b96]/15 outline-none text-sm text-slate-900 bg-white font-medium transition-all cursor-pointer"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#101063] focus:ring-2 focus:ring-[#101063]/15 outline-none text-sm text-slate-900 bg-white font-medium transition-all cursor-pointer"
                     >
                       <option value="Under ₹50,000 / mo">Under ₹50,000 / mo</option>
                       <option value="₹50,000 - ₹2,00,000 / mo">₹50,000 - ₹2,00,000 / mo</option>
@@ -240,7 +240,7 @@ export default function CtaModal() {
                       onChange={(e) =>
                         setFormData({ ...formData, bottleneck: e.target.value })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#101b96] focus:ring-2 focus:ring-[#101b96]/15 outline-none text-sm text-slate-900 bg-white font-medium transition-all cursor-pointer"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#101063] focus:ring-2 focus:ring-[#101063]/15 outline-none text-sm text-slate-900 bg-white font-medium transition-all cursor-pointer"
                     >
                       <option value="High CAC / Blended ROAS Dropping">High CAC / Falling ROAS</option>
                       <option value="Broken Attribution / Missing Tracking">Broken Attribution</option>
@@ -255,7 +255,7 @@ export default function CtaModal() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3.5 px-6 rounded-xl bg-[#101b96] hover:bg-[#0c1575] text-white font-bold text-base shadow-[0_6px_20px_rgba(16,27,150,0.3)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 active:scale-[0.99]"
+                    className="w-full py-3.5 px-6 rounded-xl bg-[#101063] hover:bg-[#0b0b47] text-white font-bold text-base shadow-[0_6px_20px_rgba(16,27,150,0.3)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 active:scale-[0.99]"
                   >
                     {isSubmitting ? (
                       <span className="flex items-center gap-2">

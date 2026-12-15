@@ -190,7 +190,7 @@ export default function PerformanceMarketingPage() {
           <div className="flex items-center gap-3 sm:gap-5">
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#101b96] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#101063] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span className="hidden sm:inline">All Services</span>
@@ -199,14 +199,14 @@ export default function PerformanceMarketingPage() {
 
             <Link
               href="/case-studies"
-              className="hidden md:inline-flex items-center text-sm font-semibold text-slate-600 hover:text-[#101b96] transition-colors"
+              className="hidden md:inline-flex items-center text-sm font-semibold text-slate-600 hover:text-[#101063] transition-colors"
             >
               Case Studies
             </Link>
 
             <Link
               href="/drift-audit"
-              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#101b96] hover:bg-[#0c1575] text-white shadow-sm hover:shadow-md transition-all"
+              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#101063] hover:bg-[#0b0b47] text-white shadow-sm hover:shadow-md transition-all"
             >
               <span>Get your growth plan</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -234,20 +234,20 @@ export default function PerformanceMarketingPage() {
             aria-label="Breadcrumb"
             className="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-6"
           >
-            <Link href="/" className="hover:text-[#101b96] transition-colors">
+            <Link href="/" className="hover:text-[#101063] transition-colors">
               Home
             </Link>
             <span>/</span>
-            <Link href="/services" className="hover:text-[#101b96] transition-colors">
+            <Link href="/services" className="hover:text-[#101063] transition-colors">
               Services
             </Link>
             <span>/</span>
-            <span className="text-[#101b96]">{service.title}</span>
+            <span className="text-[#101063]">{service.title}</span>
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#101b96] text-xs font-extrabold uppercase tracking-wider mb-5 border border-blue-200/70">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#101063] text-xs font-extrabold uppercase tracking-wider mb-5 border border-blue-200/70">
                 <Sparkles className="w-3.5 h-3.5 text-[#10b981]" />
                 <span>PAID MEDIA &amp; PPC · SERVICE #01</span>
               </div>
@@ -256,7 +256,7 @@ export default function PerformanceMarketingPage() {
                 {service.h1}
               </h1>
 
-              <p className="text-lg sm:text-xl font-bold text-[#101b96] mb-4 leading-snug">
+              <p className="text-lg sm:text-xl font-bold text-[#101063] mb-4 leading-snug">
                 {service.subtitle}
               </p>
 
@@ -267,7 +267,7 @@ export default function PerformanceMarketingPage() {
               <div className="flex flex-wrap items-center gap-3.5">
                 <Link
                   href="/drift-audit"
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm sm:text-base font-bold bg-[#101b96] hover:bg-[#0c1575] text-white shadow-lg shadow-blue-900/25 hover:scale-[1.02] active:scale-95 transition-all"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm sm:text-base font-bold bg-[#101063] hover:bg-[#0b0b47] text-white shadow-lg shadow-blue-900/25 hover:scale-[1.02] active:scale-95 transition-all"
                 >
                   <span>Get your growth plan</span>
                   <ArrowRight className="w-4 h-4" />
@@ -297,7 +297,7 @@ export default function PerformanceMarketingPage() {
                   />
                 </div>
                 <div className="mt-4 px-2 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-500">
-                  <span className="inline-flex items-center gap-1.5 text-[#101b96]">
+                  <span className="inline-flex items-center gap-1.5 text-[#101063]">
                     <TrendingUp className="w-3.5 h-3.5" />
                     META · GOOGLE · YOUTUBE · LINKEDIN
                   </span>
@@ -311,7 +311,7 @@ export default function PerformanceMarketingPage() {
         {/* Channel Architecture Grid */}
         <section className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pb-14 sm:pb-20">
           <div className="mb-8 sm:mb-10">
-            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#101b96] mb-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#101063] mb-2">
               <Layers className="w-3.5 h-3.5" />
               MULTI-CHANNEL ACQUISITION
             </span>
@@ -327,7 +327,7 @@ export default function PerformanceMarketingPage() {
                 className="rounded-3xl p-6 sm:p-7 bg-white border border-slate-200/90 shadow-xs hover:border-blue-300 transition-colors"
               >
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-blue-50 text-[#101b96] border border-blue-100">
+                  <span className="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-blue-50 text-[#101063] border border-blue-100">
                     {ch.tag}
                   </span>
                   <BarChart3 className="w-4 h-4 text-slate-400" />
@@ -345,7 +345,7 @@ export default function PerformanceMarketingPage() {
         <section className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pb-14 sm:pb-20">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="rounded-3xl p-6 sm:p-8 bg-white border border-slate-200/90 shadow-xs">
-              <div className="w-11 h-11 rounded-2xl bg-blue-50 text-[#101b96] flex items-center justify-center mb-5 border border-blue-100">
+              <div className="w-11 h-11 rounded-2xl bg-blue-50 text-[#101063] flex items-center justify-center mb-5 border border-blue-100">
                 <Target className="w-5 h-5" />
               </div>
               <h2 className="font-heading font-black text-lg sm:text-xl text-slate-950 mb-2.5">
@@ -356,7 +356,7 @@ export default function PerformanceMarketingPage() {
               </p>
             </div>
 
-            <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#101b96] to-[#0a115c] text-white border border-[#253dca] shadow-lg shadow-blue-950/15">
+            <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#101063] to-[#09093b] text-white border border-[#253dca] shadow-lg shadow-blue-950/15">
               <div className="w-11 h-11 rounded-2xl bg-white/15 text-white flex items-center justify-center mb-5 border border-white/20">
                 <ShieldCheck className="w-5 h-5" />
               </div>
@@ -386,7 +386,7 @@ export default function PerformanceMarketingPage() {
         <section className="relative z-10 bg-white border-y border-slate-200/90 py-14 sm:py-20">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-10 sm:mb-12">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-blue-50 text-[#101b96] border border-blue-200/60 mb-3">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-blue-50 text-[#101063] border border-blue-200/60 mb-3">
                 <Zap className="w-3.5 h-3.5" />
                 Scope &amp; Deliverables
               </span>
@@ -422,7 +422,7 @@ export default function PerformanceMarketingPage() {
         <section className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#101b96] block mb-2">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#101063] block mb-2">
                 THE ORBIT METHOD
               </span>
               <h2 className="font-heading font-black text-2xl sm:text-4xl text-slate-950 tracking-tight">
@@ -431,7 +431,7 @@ export default function PerformanceMarketingPage() {
             </div>
             <Link
               href="/drift-audit"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#101b96] hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#101063] hover:underline"
             >
               <span>Get your growth plan</span>
               <ArrowRight className="w-4 h-4" />
@@ -444,13 +444,13 @@ export default function PerformanceMarketingPage() {
                 key={item.step}
                 className={`rounded-3xl p-6 border ${
                   idx === 2
-                    ? "bg-[#101b96] text-white border-[#253dca] shadow-lg shadow-blue-950/15"
+                    ? "bg-[#101063] text-white border-[#253dca] shadow-lg shadow-blue-950/15"
                     : "bg-white text-slate-900 border-slate-200/90 shadow-xs"
                 }`}
               >
                 <span
                   className={`font-heading text-2xl font-black block mb-2 ${
-                    idx === 2 ? "text-white" : "text-[#101b96]"
+                    idx === 2 ? "text-white" : "text-[#101063]"
                   }`}
                 >
                   {item.step}
@@ -478,7 +478,7 @@ export default function PerformanceMarketingPage() {
         <section className="relative z-10 bg-white border-y border-slate-200/90 py-14 sm:py-20">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-10">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-blue-50 text-[#101b96] border border-blue-200/60 mb-3">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-blue-50 text-[#101063] border border-blue-200/60 mb-3">
                 <HelpCircle className="w-3.5 h-3.5" />
                 Frequently Asked Questions
               </span>
@@ -513,7 +513,7 @@ export default function PerformanceMarketingPage() {
             </h2>
             <Link
               href="/case-studies"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#101b96] hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#101063] hover:underline"
             >
               <span>See Case Studies</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -525,17 +525,17 @@ export default function PerformanceMarketingPage() {
               <Link
                 key={other.id}
                 href={`/services/${other.id}`}
-                className="group p-5 rounded-2xl bg-white border border-slate-200/90 hover:border-[#101b96] hover:shadow-md transition-all flex items-center justify-between gap-4"
+                className="group p-5 rounded-2xl bg-white border border-slate-200/90 hover:border-[#101063] hover:shadow-md transition-all flex items-center justify-between gap-4"
               >
                 <div>
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 block mb-1">
                     {other.categoryLabel}
                   </span>
-                  <h3 className="font-heading font-bold text-base text-slate-900 group-hover:text-[#101b96] transition-colors">
+                  <h3 className="font-heading font-bold text-base text-slate-900 group-hover:text-[#101063] transition-colors">
                     {other.title}
                   </h3>
                 </div>
-                <div className="w-9 h-9 rounded-full bg-slate-100 group-hover:bg-[#101b96] group-hover:text-white flex items-center justify-center flex-shrink-0 transition-colors">
+                <div className="w-9 h-9 rounded-full bg-slate-100 group-hover:bg-[#101063] group-hover:text-white flex items-center justify-center flex-shrink-0 transition-colors">
                   <ArrowUpRight className="w-4 h-4" />
                 </div>
               </Link>
@@ -553,7 +553,7 @@ export default function PerformanceMarketingPage() {
             </div>
             <Link
               href="/drift-audit"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm sm:text-base font-bold bg-[#101b96] hover:bg-[#1a25a8] text-white shadow-lg shadow-blue-900/25 hover:scale-105 active:scale-95 transition-all flex-shrink-0"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm sm:text-base font-bold bg-[#101063] hover:bg-[#16167a] text-white shadow-lg shadow-blue-900/25 hover:scale-105 active:scale-95 transition-all flex-shrink-0"
             >
               <span>Get your growth plan</span>
               <ArrowRight className="w-4 h-4" />
@@ -566,19 +566,19 @@ export default function PerformanceMarketingPage() {
         <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© 2026 Orbiverse Media &amp; Strategy LLP. All rights reserved.</p>
           <div className="flex items-center gap-4">
-            <Link href="/services" className="hover:text-[#101b96] transition-colors">
+            <Link href="/services" className="hover:text-[#101063] transition-colors">
               All Services
             </Link>
             <span>·</span>
-            <Link href="/case-studies" className="hover:text-[#101b96] transition-colors">
+            <Link href="/case-studies" className="hover:text-[#101063] transition-colors">
               Case Studies
             </Link>
             <span>·</span>
-            <Link href="/privacy-policy" className="hover:text-[#101b96] transition-colors">
+            <Link href="/privacy-policy" className="hover:text-[#101063] transition-colors">
               Privacy Policy
             </Link>
             <span>·</span>
-            <Link href="/terms-of-service" className="hover:text-[#101b96] transition-colors">
+            <Link href="/terms-of-service" className="hover:text-[#101063] transition-colors">
               Terms of Service
             </Link>
           </div>

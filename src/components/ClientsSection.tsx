@@ -50,9 +50,8 @@ const CLIENT_LOGOS: ClientLogo[] = [
   },
   {
     id: "anthlete",
-    src: "/clients/client-dark.avif",
+    src: "/clients/anthlete.png",
     alt: "Anthlete Nutritions",
-    darkPill: true,
   },
 ];
 

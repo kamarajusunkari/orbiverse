@@ -89,7 +89,7 @@ export default function DriftAuditPage() {
 
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#101b96] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#101063] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Home</span>
@@ -103,13 +103,13 @@ export default function DriftAuditPage() {
           
           {/* Left Column: Value Proposition & What You Receive */}
           <div className="lg:col-span-5 flex flex-col justify-start">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#101b96] text-xs font-bold mb-4 shadow-2xs w-fit">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#101063] text-xs font-bold mb-4 shadow-2xs w-fit">
               <Sparkles className="w-3.5 h-3.5 text-blue-600" />
               <span>Full-Funnel Growth Diagnostic · 100% Free</span>
             </div>
 
             <h1 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-950 leading-[1.12] mb-4">
-              Stop budget waste. Put marketing back into <span className="text-[#101b96]">orbit.</span>
+              Stop budget waste. Put marketing back into <span className="text-[#101063]">orbit.</span>
             </h1>
 
             <p className="text-base text-slate-600 leading-relaxed font-normal mb-8">
@@ -171,7 +171,7 @@ export default function DriftAuditPage() {
           {/* Right Column: Interactive Audit Form */}
           <div className="lg:col-span-7">
             <div className="relative bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xl overflow-hidden">
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#101b96] via-[#2563eb] to-[#38bdf8]" />
+              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#101063] via-[#2563eb] to-[#38bdf8]" />
 
               {!isSubmitted ? (
                 <>
@@ -203,7 +203,7 @@ export default function DriftAuditPage() {
                           value={formData.name}
                           onChange={handleChange}
                           placeholder="e.g. John Doe"
-                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#101b96] focus:bg-white transition-all"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#101063] focus:bg-white transition-all"
                         />
                       </div>
 
@@ -218,7 +218,7 @@ export default function DriftAuditPage() {
                           value={formData.email}
                           onChange={handleChange}
                           placeholder="john@company.com"
-                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#101b96] focus:bg-white transition-all"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#101063] focus:bg-white transition-all"
                         />
                       </div>
                     </div>
@@ -235,7 +235,7 @@ export default function DriftAuditPage() {
                           value={formData.phone}
                           onChange={handleChange}
                           placeholder="+91 98765 43210"
-                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#101b96] focus:bg-white transition-all"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#101063] focus:bg-white transition-all"
                         />
                       </div>
 
@@ -250,7 +250,7 @@ export default function DriftAuditPage() {
                           value={formData.website}
                           onChange={handleChange}
                           placeholder="https://yourbrand.com"
-                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#101b96] focus:bg-white transition-all"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#101063] focus:bg-white transition-all"
                         />
                       </div>
                     </div>
@@ -264,7 +264,7 @@ export default function DriftAuditPage() {
                           name="monthlySpend"
                           value={formData.monthlySpend}
                           onChange={handleChange}
-                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#101b96] focus:bg-white transition-all"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#101063] focus:bg-white transition-all"
                         >
                           <option value="Under ₹50,000 / month">Under ₹50,000 / month</option>
                           <option value="₹50,000 - ₹2,00,000 / month">₹50,000 - ₹2,00,000 / month</option>
@@ -283,7 +283,7 @@ export default function DriftAuditPage() {
                           name="bottleneck"
                           value={formData.bottleneck}
                           onChange={handleChange}
-                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#101b96] focus:bg-white transition-all"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#101063] focus:bg-white transition-all"
                         >
                           <option value="High CAC / Ad Spend Not Converting">High CAC / Ad Spend Not Converting</option>
                           <option value="Tracking & GA4 Attribution Broken">Tracking &amp; GA4 Attribution Broken</option>
@@ -304,14 +304,14 @@ export default function DriftAuditPage() {
                         value={formData.notes}
                         onChange={handleChange}
                         placeholder="Tell us about your target CPA, recent scaling hurdles, or active channels..."
-                        className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#101b96] focus:bg-white transition-all resize-none"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#101063] focus:bg-white transition-all resize-none"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-3.5 px-6 rounded-full font-semibold text-white bg-[#101b96] hover:bg-[#0c1575] disabled:opacity-60 transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer text-base mt-2"
+                      className="w-full py-3.5 px-6 rounded-full font-semibold text-white bg-[#101063] hover:bg-[#0b0b47] disabled:opacity-60 transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer text-base mt-2"
                     >
                       {isSubmitting ? (
                         <span>Submitting Audit Request...</span>

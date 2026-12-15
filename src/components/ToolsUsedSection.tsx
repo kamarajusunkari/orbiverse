@@ -226,7 +226,7 @@ export default function ToolsUsedSection() {
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 relative z-10 text-center mb-12 sm:mb-16 reveal-fade-up">
         
         {/* Pill Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-[#101b96]/[0.06] border border-[#101b96]/15 text-[#101b96] dark:bg-white/10 dark:border-white/20 dark:text-blue-300 mb-4 shadow-xs">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-[#101063]/[0.06] border border-[#101063]/15 text-[#101063] dark:bg-white/10 dark:border-white/20 dark:text-blue-300 mb-4 shadow-xs">
           <span>✦ GROWTH &amp; MARKETING TECH STACK</span>
         </div>
 

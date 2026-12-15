@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { Plus, Minus, ArrowRight, HelpCircle } from "lucide-react";
 import { openCtaModal } from "@/components/CtaModal";
 
@@ -82,7 +83,7 @@ export default function FAQAccordion() {
           
           {/* Left Column: Drift Audit Support Card (Normal flow on mobile, sticky on desktop) */}
           <div className="lg:col-span-4 p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-blue-50/70 to-slate-50 border border-blue-100/80 shadow-xs reveal-fade-right relative lg:sticky lg:top-28">
-            <div className="w-12 h-12 rounded-2xl bg-[#101b96] text-white flex items-center justify-center mb-5 shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-[#101063] text-white flex items-center justify-center mb-5 shadow-sm">
               <HelpCircle className="w-6 h-6" />
             </div>
 
@@ -96,16 +97,23 @@ export default function FAQAccordion() {
             <button
               type="button"
               onClick={() => openCtaModal("FAQCard")}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-[#101b96] text-white hover:bg-[#0c1575] transition-all shadow-md cursor-pointer hover:scale-[1.02]"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-[#101063] text-white hover:bg-[#0b0b47] transition-all shadow-md cursor-pointer hover:scale-[1.02]"
             >
               <span>Book Your Drift Audit</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
-            <div className="mt-4 text-center">
+            <div className="mt-4 flex flex-col items-center gap-2.5 text-center">
+              <Link
+                href="/faq"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#101063] hover:underline"
+              >
+                <span>View All FAQs</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
               <a
                 href="mailto:hello@orbiverse.co"
-                className="text-xs text-slate-500 hover:text-[#101b96] transition-colors"
+                className="text-xs text-slate-500 hover:text-[#101063] transition-colors"
               >
                 Or email us directly at <span className="font-semibold text-slate-700 underline">hello@orbiverse.co</span>
               </a>

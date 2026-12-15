@@ -159,7 +159,7 @@ export const servicesData: ServiceItem[] = [
     ],
     ctaLabel: "Get your growth plan",
     ctaHref: "/drift-audit",
-    accentColor: "#101b96",
+    accentColor: "#101063",
   },
 
   // =========================================================================

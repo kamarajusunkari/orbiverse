@@ -153,7 +153,7 @@ export default function ContactPageClient() {
                     value={formData.firstName}
                     onChange={handleChange}
                     placeholder="First name"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-100/80 border border-transparent focus:border-[#101b96] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-100/80 border border-transparent focus:border-[#101063] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all"
                   />
                 </div>
                 <div>
@@ -167,7 +167,7 @@ export default function ContactPageClient() {
                     value={formData.lastName}
                     onChange={handleChange}
                     placeholder="Last name"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-100/80 border border-transparent focus:border-[#101b96] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-100/80 border border-transparent focus:border-[#101063] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all"
                   />
                 </div>
               </div>
@@ -185,7 +185,7 @@ export default function ContactPageClient() {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="name@company.com"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-100/80 border border-transparent focus:border-[#101b96] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-100/80 border border-transparent focus:border-[#101063] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all"
                   />
                 </div>
                 <div>
@@ -197,7 +197,7 @@ export default function ContactPageClient() {
                     required
                     value={formData.projectType}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-slate-100/80 border border-transparent focus:border-[#101b96] focus:bg-white text-sm text-slate-900 outline-none transition-all cursor-pointer"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-100/80 border border-transparent focus:border-[#101063] focus:bg-white text-sm text-slate-900 outline-none transition-all cursor-pointer"
                   >
                     <option value="" disabled>
                       Select...
@@ -216,7 +216,7 @@ export default function ContactPageClient() {
                 <label className="block text-xs font-semibold text-slate-700 mb-2">
                   Phone Number*
                 </label>
-                <div className="flex items-center rounded-xl bg-slate-100/80 border border-transparent focus-within:border-[#101b96] focus-within:bg-white transition-all overflow-hidden">
+                <div className="flex items-center rounded-xl bg-slate-100/80 border border-transparent focus-within:border-[#101063] focus-within:bg-white transition-all overflow-hidden">
                   <select
                     name="countryCode"
                     value={formData.countryCode}
@@ -254,7 +254,7 @@ export default function ContactPageClient() {
                   value={formData.brandLinks}
                   onChange={handleChange}
                   placeholder="Add Links or mention Brand Name."
-                  className="w-full px-4 py-3 rounded-xl bg-slate-100/80 border border-transparent focus:border-[#101b96] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-100/80 border border-transparent focus:border-[#101063] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all"
                 />
               </div>
 
@@ -270,7 +270,7 @@ export default function ContactPageClient() {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Mention your requirements here in brief."
-                  className="w-full px-4 py-3 rounded-xl bg-slate-100/80 border border-transparent focus:border-[#101b96] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all resize-none"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-100/80 border border-transparent focus:border-[#101063] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all resize-none"
                 />
               </div>
 
@@ -289,7 +289,7 @@ export default function ContactPageClient() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-4 rounded-full bg-slate-900 hover:bg-[#101b96] disabled:opacity-60 text-white font-semibold text-sm sm:text-base transition-all shadow-md hover:shadow-lg cursor-pointer"
+              className="w-full py-4 rounded-full bg-slate-900 hover:bg-[#101063] disabled:opacity-60 text-white font-semibold text-sm sm:text-base transition-all shadow-md hover:shadow-lg cursor-pointer"
             >
               {isSubmitting ? "Submitting..." : "Submit"}
             </button>
@@ -308,7 +308,7 @@ export default function ContactPageClient() {
                 {formData.projectType || "your project"}
               </span>{" "}
               and will reach out shortly from{" "}
-              <span className="font-semibold text-[#101b96]">hello@orbiverse.co</span>.
+              <span className="font-semibold text-[#101063]">hello@orbiverse.co</span>.
             </p>
             <button
               type="button"
@@ -325,7 +325,7 @@ export default function ContactPageClient() {
                   message: "",
                 });
               }}
-              className="px-6 py-2.5 rounded-full text-xs font-bold bg-slate-900 text-white hover:bg-[#101b96] transition-colors cursor-pointer"
+              className="px-6 py-2.5 rounded-full text-xs font-bold bg-slate-900 text-white hover:bg-[#101063] transition-colors cursor-pointer"
             >
               Send Another Inquiry
             </button>
@@ -346,7 +346,7 @@ export default function ContactPageClient() {
               href="https://maps.google.com/?q=Hyderabad,+Telangana,+India"
               target="_blank"
               rel="noopener noreferrer"
-              className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/95 backdrop-blur-sm border border-slate-200 text-xs font-semibold text-[#101b96] shadow-xs hover:bg-white transition-colors"
+              className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/95 backdrop-blur-sm border border-slate-200 text-xs font-semibold text-[#101063] shadow-xs hover:bg-white transition-colors"
             >
               <span>Open in Maps</span>
               <ExternalLink className="w-3 h-3" />
@@ -355,14 +355,14 @@ export default function ContactPageClient() {
 
           <div className="mt-5 space-y-2 text-xs sm:text-sm text-slate-700">
             <p className="flex items-center gap-2 font-medium">
-              <MapPin className="w-4 h-4 text-[#101b96] flex-shrink-0" />
+              <MapPin className="w-4 h-4 text-[#101063] flex-shrink-0" />
               <span>Orbiverse Media &amp; Strategy LLP · Hyderabad, Telangana, India (Working Worldwide)</span>
             </p>
             <p className="flex items-center gap-2">
-              <Mail className="w-4 h-4 text-[#101b96] flex-shrink-0" />
+              <Mail className="w-4 h-4 text-[#101063] flex-shrink-0" />
               <a
                 href="mailto:hello@orbiverse.co"
-                className="font-semibold text-slate-900 underline hover:text-[#101b96] transition-colors"
+                className="font-semibold text-slate-900 underline hover:text-[#101063] transition-colors"
               >
                 hello@orbiverse.co
               </a>
@@ -370,8 +370,20 @@ export default function ContactPageClient() {
           </div>
         </section>
 
+        {/* Editorial Partnership Banner Image above Partner Clients (Section Width, 80% Opacity) */}
+        <section className="mt-12 sm:mt-16">
+          <div className="relative w-full h-56 sm:h-80 md:h-96 rounded-3xl overflow-hidden border border-slate-200/80 shadow-xs bg-white">
+            <img
+              src="/Reaching Hands with Blue Ribbon.png"
+              alt="Orbiverse Client Partnerships and Collaboration"
+              loading="lazy"
+              className="w-full h-full object-cover object-center opacity-80"
+            />
+          </div>
+        </section>
+
         {/* Client Logos Marquee (Black & White Editorial Strip) */}
-        <section className="mt-12 sm:mt-16 border-t border-slate-100">
+        <section className="mt-6 sm:mt-8">
           <ClientsSection />
         </section>
 
@@ -399,12 +411,12 @@ export default function ContactPageClient() {
                       onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
                       className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
                     >
-                      <span className="text-sm sm:text-base font-medium text-slate-800 group-hover:text-[#101b96] transition-colors">
+                      <span className="text-sm sm:text-base font-medium text-slate-800 group-hover:text-[#101063] transition-colors">
                         {item.q}
                       </span>
                       <span className="text-slate-500 flex-shrink-0">
                         {isOpen ? (
-                          <Minus className="w-4 h-4 text-[#101b96]" />
+                          <Minus className="w-4 h-4 text-[#101063]" />
                         ) : (
                           <Plus className="w-4 h-4" />
                         )}

@@ -6,17 +6,18 @@
 :root {
   color-scheme: light !important;
   --bg-color: #ffffff;
-  --text-main: #0c0b16;
-  --text-muted: #5e5a75;
-  --border-color: #e5e3f0;
-  --surface: #f9f8fe;
-  --surface-alt: #f0edfd;
-  --accent: #190a6e;
-  --accent-light: #5b3bd1;
-  --orbit-blue: #0b1a99;
-  --orbit-ring: rgba(11, 26, 153, 0.12);
+  --text-main: #000000;
+  --text-muted: #475569;
+  --border-color: #e2e8f0;
+  --surface: #f8fafd;
+  --surface-alt: #e6f5f7;
+  --accent: #101063;
+  --accent-light: #B0E0E6;
+  --orbit-blue: #101063;
+  --orbit-azure: #B0E0E6;
+  --orbit-ring: rgba(16, 16, 99, 0.14);
   --card-bg: #ffffff;
-  --badge-bg: #ede9fc;
+  --badge-bg: #e6f5f7;
 }
 
 /* Force light mode regardless of device prefers-color-scheme */
@@ -24,7 +25,7 @@
   :root, html, body {
     color-scheme: light !important;
     background-color: #ffffff !important;
-    color: #0c0b16 !important;
+    color: #000000 !important;
   }
 }
 
@@ -37,16 +38,24 @@ html {
 body {
   background-color: var(--bg-color);
   color: var(--text-main);
-  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Century Gothic", "Questrial", system-ui, -apple-system, sans-serif;
   overflow-x: clip;
   max-width: 100vw;
   width: 100%;
   position: relative;
 }
 
+h1, h2, h3, h4, .font-heading, .font-sans, button, input, select, textarea {
+  font-family: "Century Gothic", "Questrial", system-ui, -apple-system, sans-serif;
+}
+
 h1, h2, h3, h4, .font-heading {
-  font-family: "Poppins", "Inter", sans-serif;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
+}
+
+.font-punchline {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
 }
 
 /* Custom scrollbar */

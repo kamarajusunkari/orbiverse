@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import ScrollRevealInit from "@/components/ScrollRevealInit";
 import CtaModal from "@/components/CtaModal";
+import AiAssistantWidget from "@/components/AiAssistantWidget";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.orbiverse.co"),
@@ -76,16 +77,17 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400;1,600;1,700&family=Poppins:wght@500;600;700;800&family=Questrial&display=swap"
           rel="stylesheet"
         />
       </head>
       <body
-        className="min-h-screen flex flex-col antialiased selection:bg-[#5b3bd1] selection:text-white bg-white text-slate-900 overflow-x-clip w-full relative"
+        className="min-h-screen flex flex-col antialiased selection:bg-[#B0E0E6] selection:text-[#101063] bg-white text-black overflow-x-clip w-full relative"
       >
         <ScrollRevealInit />
         <CtaModal />
         {children}
+        <AiAssistantWidget />
       </body>
     </html>
   );

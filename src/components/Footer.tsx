@@ -64,22 +64,22 @@ export default function Footer() {
               <span className="text-xs font-bold uppercase tracking-wider text-slate-900">
                 Quick Links
               </span>
-              <a href="#" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
+              <a href="#" className="text-sm text-slate-600 hover:text-[#101063] transition-colors">
                 Home
               </a>
-              <a href="#about" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
+              <a href="#about" className="text-sm text-slate-600 hover:text-[#101063] transition-colors">
                 About Us
               </a>
-              <a href="#services" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
+              <a href="#services" className="text-sm text-slate-600 hover:text-[#101063] transition-colors">
                 Services
               </a>
-              <a href="#process" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
+              <a href="#process" className="text-sm text-slate-600 hover:text-[#101063] transition-colors">
                 The Orbit Method
               </a>
               <button
                 type="button"
                 onClick={() => openCtaModal("FooterLink")}
-                className="text-left text-sm text-slate-600 hover:text-[#101b96] transition-colors cursor-pointer"
+                className="text-left text-sm text-slate-600 hover:text-[#101063] transition-colors cursor-pointer"
               >
                 Claim Audit
               </button>
@@ -90,20 +90,20 @@ export default function Footer() {
               <span className="text-xs font-bold uppercase tracking-wider text-slate-900">
                 Explore
               </span>
-              <a href="#case-studies" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
+              <a href="#case-studies" className="text-sm text-slate-600 hover:text-[#101063] transition-colors">
                 Our Work
               </a>
               <button
                 type="button"
                 onClick={() => openCtaModal("FooterExplore")}
-                className="text-left text-sm text-slate-600 hover:text-[#101b96] transition-colors cursor-pointer"
+                className="text-left text-sm text-slate-600 hover:text-[#101063] transition-colors cursor-pointer"
               >
                 Free Drift Audit
               </button>
-              <a href="#faq" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
+              <Link href="/faq" className="text-sm text-slate-600 hover:text-[#101063] transition-colors">
                 FAQ
-              </a>
-              <a href="mailto:careers@orbiverse.co" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
+              </Link>
+              <a href="mailto:careers@orbiverse.co" className="text-sm text-slate-600 hover:text-[#101063] transition-colors">
                 Careers
               </a>
             </div>
@@ -113,19 +113,19 @@ export default function Footer() {
               <span className="text-xs font-bold uppercase tracking-wider text-slate-900">
                 Capabilities
               </span>
-              <Link href="/services/performance-marketing" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
+              <Link href="/services/performance-marketing" className="text-sm text-slate-600 hover:text-[#101063] transition-colors">
                 Paid Media &amp; PPC
               </Link>
-              <Link href="/services/web-development" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
+              <Link href="/services/web-development" className="text-sm text-slate-600 hover:text-[#101063] transition-colors">
                 Full-Stack Web Apps
               </Link>
-              <Link href="/services/ui-ux-design" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
+              <Link href="/services/ui-ux-design" className="text-sm text-slate-600 hover:text-[#101063] transition-colors">
                 UI/UX Product Design
               </Link>
-              <Link href="/services/conversion-rate-optimization" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
+              <Link href="/services/conversion-rate-optimization" className="text-sm text-slate-600 hover:text-[#101063] transition-colors">
                 CRO &amp; Funnels
               </Link>
-              <Link href="/services/aeo-geo" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
+              <Link href="/services/aeo-geo" className="text-sm text-slate-600 hover:text-[#101063] transition-colors">
                 AEO &amp; GEO AI Search
               </Link>
             </div>
@@ -139,7 +139,7 @@ export default function Footer() {
                 href="https://instagram.com/orbiverse.co"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-slate-600 hover:text-[#101b96] transition-colors inline-flex items-center gap-1 group/link"
+                className="text-sm text-slate-600 hover:text-[#101063] transition-colors inline-flex items-center gap-1 group/link"
               >
                 Instagram <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover/link:opacity-100 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all" />
               </a>
@@ -147,7 +147,7 @@ export default function Footer() {
                 href="https://linkedin.com/company/orbiverse-co"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-slate-600 hover:text-[#101b96] transition-colors inline-flex items-center gap-1 group/link"
+                className="text-sm text-slate-600 hover:text-[#101063] transition-colors inline-flex items-center gap-1 group/link"
               >
                 LinkedIn <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover/link:opacity-100 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all" />
               </a>
@@ -155,7 +155,7 @@ export default function Footer() {
                 href="https://youtube.com/@orbiverse-co"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-slate-600 hover:text-[#101b96] transition-colors inline-flex items-center gap-1 group/link"
+                className="text-sm text-slate-600 hover:text-[#101063] transition-colors inline-flex items-center gap-1 group/link"
               >
                 YouTube <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover/link:opacity-100 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all" />
               </a>
@@ -163,13 +163,13 @@ export default function Footer() {
                 href="https://facebook.com/orbiverse.co"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-slate-600 hover:text-[#101b96] transition-colors inline-flex items-center gap-1 group/link"
+                className="text-sm text-slate-600 hover:text-[#101063] transition-colors inline-flex items-center gap-1 group/link"
               >
                 Facebook <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover/link:opacity-100 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all" />
               </a>
               <a
                 href="mailto:hello@orbiverse.co"
-                className="text-sm text-[#101b96] font-semibold hover:underline inline-flex items-center gap-1"
+                className="text-sm text-[#101063] font-semibold hover:underline inline-flex items-center gap-1"
               >
                 hello@orbiverse.co
               </a>
@@ -204,7 +204,7 @@ export default function Footer() {
           />
 
           <span 
-            className="font-heading font-black uppercase text-center leading-[0.78] w-full block text-transparent bg-clip-text transition-all translate-y-[2%] whitespace-nowrap bg-gradient-to-b from-[#101b96] via-[#2563eb] to-[#60a5fa]"
+            className="font-heading font-black uppercase text-center leading-[0.78] w-full block text-transparent bg-clip-text transition-all translate-y-[2%] whitespace-nowrap bg-gradient-to-b from-[#101063] via-[#2563eb] to-[#60a5fa]"
             style={{
               fontSize: "clamp(46px, 16.2vw, 244px)",
               letterSpacing: "-0.035em",

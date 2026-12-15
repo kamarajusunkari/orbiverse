@@ -42,10 +42,10 @@ export default function CaseStudiesSection() {
 
         <h2 className="font-heading font-black tracking-[-0.035em] text-3xl sm:text-4xl lg:text-[52px] text-[var(--text-main)] leading-[1.18] max-w-4xl mx-auto">
           Digital experiences built for{" "}
-          <span className="relative inline-block text-[#101b96] dark:text-[#7d8eff]">
+          <span className="relative inline-block text-[#101063] dark:text-[#7d8eff]">
             ambitious brands
             <svg
-              className="absolute -bottom-2 sm:-bottom-2.5 left-0 w-full h-2.5 sm:h-3 text-[#84cc16] pointer-events-none overflow-visible"
+              className="absolute -bottom-2 sm:-bottom-2.5 left-0 w-full h-2.5 sm:h-3 text-[#B0E0E6] pointer-events-none overflow-visible"
               viewBox="0 0 250 12"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -69,7 +69,7 @@ export default function CaseStudiesSection() {
         <div className="mt-6 reveal-fade-up delay-100">
           <Link
             href="/case-studies"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-white border border-slate-200/90 text-[#101b96] hover:bg-[#101b96] hover:text-white hover:border-[#101b96] shadow-xs transition-all duration-200"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-white border border-slate-200/90 text-[#101063] hover:bg-[#101063] hover:text-white hover:border-[#101063] shadow-xs transition-all duration-200"
           >
             <span>Explore All Case Studies by Category</span>
             <ArrowRight className="w-4 h-4" />
@@ -96,7 +96,7 @@ export default function CaseStudiesSection() {
                 onClick={() => setSelectedStudy(study)}
                 className={`w-[295px] sm:w-[380px] lg:w-[410px] rounded-3xl p-5 sm:p-7 flex flex-col justify-between flex-shrink-0 border shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-400 cursor-pointer group ${
                   isBlue
-                    ? "bg-[#101b96] dark:bg-[#142366] border-[#253dca] text-white"
+                    ? "bg-[#101063] dark:bg-[#142366] border-[#253dca] text-white"
                     : "bg-white dark:bg-[#110e24] border-neutral-200/90 dark:border-neutral-800 text-neutral-900 dark:text-white"
                 }`}
               >
@@ -137,8 +137,8 @@ export default function CaseStudiesSection() {
                       title="Visit Website"
                       className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:rotate-12 transition-all duration-300 ${
                         isBlue
-                          ? "bg-white/20 text-white hover:bg-white hover:text-[#101b96]"
-                          : "bg-neutral-100 dark:bg-white/10 text-neutral-900 dark:text-white hover:bg-[#101b96] hover:text-white dark:hover:bg-[#7d8eff] dark:hover:text-black"
+                          ? "bg-white/20 text-white hover:bg-white hover:text-[#101063]"
+                          : "bg-neutral-100 dark:bg-white/10 text-neutral-900 dark:text-white hover:bg-[#101063] hover:text-white dark:hover:bg-[#7d8eff] dark:hover:text-black"
                       }`}
                     >
                       <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -159,7 +159,7 @@ export default function CaseStudiesSection() {
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
                     className={`inline-flex items-center gap-1.5 text-xs font-bold hover:underline ${
-                      isBlue ? "text-[#93c5fd]" : "text-[#101b96] dark:text-[#7d8eff]"
+                      isBlue ? "text-[#93c5fd]" : "text-[#101063] dark:text-[#7d8eff]"
                     }`}
                   >
                     Visit Website <ExternalLink className="w-3.5 h-3.5" />
@@ -201,7 +201,7 @@ export default function CaseStudiesSection() {
           </div>
           <a
             href="/drift-audit"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm sm:text-base font-bold bg-[#101b96] hover:bg-[#1a25a8] text-white shadow-lg shadow-blue-900/25 hover:scale-105 active:scale-95 transition-all flex-shrink-0"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm sm:text-base font-bold bg-[#101063] hover:bg-[#16167a] text-white shadow-lg shadow-blue-900/25 hover:scale-105 active:scale-95 transition-all flex-shrink-0"
           >
             Let&apos;s Build Something Great
             <ArrowRight className="w-4 h-4" />
@@ -298,7 +298,7 @@ export default function CaseStudiesSection() {
                     setSelectedStudy(null);
                     openCtaModal(`CaseStudy_${title}`);
                   }}
-                  className="px-6 py-2.5 rounded-full text-xs font-bold bg-[#101b96] hover:bg-[#0c1575] text-white transition-all shadow-sm cursor-pointer"
+                  className="px-6 py-2.5 rounded-full text-xs font-bold bg-[#101063] hover:bg-[#0b0b47] text-white transition-all shadow-sm cursor-pointer"
                 >
                   Build Similar →
                 </button>

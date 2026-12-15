@@ -19,7 +19,7 @@ export default function TermsOfServicePage() {
             </div>
             <span className="font-heading font-black text-2xl tracking-tight text-slate-950">ORBIVERSE</span>
           </Link>
-          <Link href="/" className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#101b96] transition-colors">
+          <Link href="/" className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#101063] transition-colors">
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Home</span>
           </Link>
@@ -89,7 +89,7 @@ export default function TermsOfServicePage() {
             </p>
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 mt-2 text-sm">
               <p className="font-semibold text-slate-900">Orbiverse Media &amp; Strategy LLP</p>
-              <p className="text-slate-600">Email: <a href="mailto:hello@orbiverse.co" className="text-[#101b96] underline font-medium">hello@orbiverse.co</a></p>
+              <p className="text-slate-600">Email: <a href="mailto:hello@orbiverse.co" className="text-[#101063] underline font-medium">hello@orbiverse.co</a></p>
               <p className="text-slate-600">Location: Hyderabad, Telangana, India</p>
             </div>
           </section>

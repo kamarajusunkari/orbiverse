@@ -59,7 +59,7 @@ export default function DriftVsOrbit() {
 
         <h2 className="font-heading font-black tracking-[-0.03em] text-3xl sm:text-4xl lg:text-[48px] text-[var(--text-main)] leading-[1.18]">
           Same budget. Same channels.
-          <span className="block mt-1 text-transparent bg-clip-text bg-gradient-to-r from-[#101b96] via-[#4338ca] to-[#7c3aed] dark:from-[#7d8eff] dark:via-[#93c5fd] dark:to-[#c4b5fd]">
+          <span className="block mt-1 text-transparent bg-clip-text bg-gradient-to-r from-[#101063] via-[#4338ca] to-[#7c3aed] dark:from-[#7d8eff] dark:via-[#93c5fd] dark:to-[#c4b5fd]">
             Very different results.
           </span>
         </h2>
@@ -97,7 +97,7 @@ export default function DriftVsOrbit() {
             onClick={() => setMobileTab("orbit")}
             className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
               mobileTab === "orbit"
-                ? "bg-gradient-to-r from-[#101b96] to-[#7c3aed] text-white shadow-xs"
+                ? "bg-gradient-to-r from-[#101063] to-[#7c3aed] text-white shadow-xs"
                 : "text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
             }`}
           >
@@ -189,7 +189,7 @@ export default function DriftVsOrbit() {
           {COMPARISON_ROWS.map((row) => (
             <div
               key={row.id}
-              className="group relative rounded-full bg-white dark:bg-[#100e26] border border-neutral-200/90 dark:border-white/10 shadow-[0_6px_24px_rgba(0,0,0,0.04)] dark:shadow-[0_6px_30px_rgba(0,0,0,0.4)] grid grid-cols-[145px_1fr_24px_1fr_145px] items-center p-2 min-h-[58px] hover:border-[#101b96]/40 dark:hover:border-white/25 hover:shadow-xl transition-all duration-300 hover:scale-[1.01]"
+              className="group relative rounded-full bg-white dark:bg-[#100e26] border border-neutral-200/90 dark:border-white/10 shadow-[0_6px_24px_rgba(0,0,0,0.04)] dark:shadow-[0_6px_30px_rgba(0,0,0,0.4)] grid grid-cols-[145px_1fr_24px_1fr_145px] items-center p-2 min-h-[58px] hover:border-[#101063]/40 dark:hover:border-white/25 hover:shadow-xl transition-all duration-300 hover:scale-[1.01]"
             >
               {/* Col 1: Left Badge (Fixed 145px width for perfect symmetry) */}
               <div className="w-[145px] px-3.5 py-2 rounded-full bg-gradient-to-r from-[#ea580c] via-[#f97316] to-[#f59e0b] text-white text-[11px] font-black tracking-wider uppercase text-center shadow-xs flex items-center justify-center">
@@ -216,7 +216,7 @@ export default function DriftVsOrbit() {
               </div>
 
               {/* Col 5: Right Badge (Fixed 145px width for perfect symmetry) */}
-              <div className="w-[145px] px-3.5 py-2 rounded-full bg-gradient-to-r from-[#101b96] via-[#4338ca] to-[#7c3aed] text-white text-[11px] font-black tracking-wider uppercase text-center shadow-xs flex items-center justify-center">
+              <div className="w-[145px] px-3.5 py-2 rounded-full bg-gradient-to-r from-[#101063] via-[#4338ca] to-[#7c3aed] text-white text-[11px] font-black tracking-wider uppercase text-center shadow-xs flex items-center justify-center">
                 {row.badge}
               </div>
             </div>
@@ -257,7 +257,7 @@ export default function DriftVsOrbit() {
           <div className="absolute right-[270px] bottom-[115px] w-3 h-3 rounded-full bg-purple-500 shadow-[0_0_12px_rgba(168,85,247,0.9)] border-2 border-white pointer-events-none" />
 
           {/* Semicircular Half-Cut Orbit Core */}
-          <div className="w-[205px] h-[410px] rounded-l-full bg-gradient-to-bl from-[#7c3aed] via-[#4338ca] to-[#101b96] shadow-[0_20px_60px_rgba(67,56,202,0.4)] border-y border-l border-white/30 flex flex-col items-end justify-center pr-8 pl-4 text-white text-right relative overflow-hidden group">
+          <div className="w-[205px] h-[410px] rounded-l-full bg-gradient-to-bl from-[#7c3aed] via-[#4338ca] to-[#101063] shadow-[0_20px_60px_rgba(67,56,202,0.4)] border-y border-l border-white/30 flex flex-col items-end justify-center pr-8 pl-4 text-white text-right relative overflow-hidden group">
             {/* Shimmer & depth lighting */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-white/25 pointer-events-none" />
             <div className="absolute -right-[150px] top-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full border border-white/25 pointer-events-none" />
@@ -322,7 +322,7 @@ export default function DriftVsOrbit() {
             {(mobileTab === "both" || mobileTab === "orbit") && (
               <div className="rounded-2xl p-3.5 bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-200/80 dark:border-indigo-900/40">
                 <div className="flex items-center gap-1.5 mb-1.5">
-                  <span className="px-2 py-0.5 rounded-full bg-gradient-to-r from-[#101b96] to-[#7c3aed] text-[10px] font-black uppercase text-white">
+                  <span className="px-2 py-0.5 rounded-full bg-gradient-to-r from-[#101063] to-[#7c3aed] text-[10px] font-black uppercase text-white">
                     Orbit
                   </span>
                   <span className="text-[11px] font-bold text-indigo-900 dark:text-indigo-300">
@@ -343,7 +343,7 @@ export default function DriftVsOrbit() {
       {/* ==================================================================== */}
       <div className="mt-12 sm:mt-16 max-w-4xl mx-auto rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-blue-900/5 via-indigo-900/5 to-purple-900/5 dark:from-blue-950/30 dark:via-indigo-950/30 dark:to-purple-950/30 border border-neutral-200/90 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left shadow-xs px-6">
         <div>
-          <span className="text-xs font-black uppercase tracking-wider text-[#101b96] dark:text-[#7d8eff] block mb-1">
+          <span className="text-xs font-black uppercase tracking-wider text-[#101063] dark:text-[#7d8eff] block mb-1">
             Ready to break out of drift?
           </span>
           <h4 className="font-heading font-black text-lg sm:text-xl text-[var(--text-main)]">
@@ -352,7 +352,7 @@ export default function DriftVsOrbit() {
         </div>
         <a
           href="/drift-audit"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-[#101b96] hover:bg-[#0c1575] text-white transition-all shadow-md hover:scale-[1.02] flex-shrink-0"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-[#101063] hover:bg-[#0b0b47] text-white transition-all shadow-md hover:scale-[1.02] flex-shrink-0"
         >
           <span>Book Free Drift Audit</span>
           <ArrowRight className="w-4 h-4" />
