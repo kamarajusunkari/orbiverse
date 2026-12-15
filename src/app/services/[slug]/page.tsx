@@ -2,35 +2,42 @@ import React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  HelpCircle,
   ShieldCheck,
   Sparkles,
   Target,
   XCircle,
   Zap,
 } from "lucide-react";
-import { servicesData } from "@/data/services";
+import {
+  SERVICE_SLUG_ALIASES,
+  getServiceBySlug,
+  servicesData,
+} from "@/data/services";
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  return servicesData.map((service) => ({
-    slug: service.id,
-  }));
+  return servicesData
+    .filter((s) => s.id !== "performance-marketing")
+    .map((service) => ({
+      slug: service.id,
+    }));
 }
 
 export async function generateMetadata({
   params,
 }: ServicePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const service = servicesData.find((s) => s.id === slug);
+  const service = getServiceBySlug(slug);
 
   if (!service) {
     return {
@@ -38,9 +45,39 @@ export async function generateMetadata({
     };
   }
 
+  const canonical = `https://www.orbiverse.co/services/${service.id}`;
+
   return {
-    title: `${service.title} | Orbiverse`,
-    description: service.desc,
+    title: service.metaTitle,
+    description: service.metaDescription,
+    keywords: [service.primaryKeyword, ...service.secondaryKeywords],
+    alternates: {
+      canonical,
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+    openGraph: {
+      type: "website",
+      url: canonical,
+      title: service.metaTitle,
+      description: service.metaDescription,
+      images: [
+        {
+          url: service.image,
+          width: 1200,
+          height: 630,
+          alt: service.imageAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: service.metaTitle,
+      description: service.metaDescription,
+      images: [service.image],
+    },
   };
 }
 
@@ -69,18 +106,86 @@ const EXECUTION_STEPS = [
 
 export default async function SingleServicePage({ params }: ServicePageProps) {
   const { slug } = await params;
-  const service = servicesData.find((s) => s.id === slug);
+
+  if (SERVICE_SLUG_ALIASES[slug]) {
+    permanentRedirect(`/services/${SERVICE_SLUG_ALIASES[slug]}`);
+  }
+
+  const service = getServiceBySlug(slug);
 
   if (!service) {
     notFound();
   }
 
-  const otherServices = servicesData
-    .filter((s) => s.id !== service.id)
-    .slice(0, 6);
+  const canonical = `https://www.orbiverse.co/services/${service.id}`;
+
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        name: service.title,
+        serviceType: service.serviceType,
+        description: service.metaDescription,
+        url: canonical,
+        provider: {
+          "@type": "Organization",
+          name: "Orbiverse",
+          url: "https://www.orbiverse.co",
+        },
+        areaServed: {
+          "@type": "Country",
+          name: "India",
+        },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: service.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://www.orbiverse.co",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Services",
+            item: "https://www.orbiverse.co/services",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: service.title,
+            item: canonical,
+          },
+        ],
+      },
+    ],
+  };
+
+  const relatedServices = service.relatedSlugs
+    .map((s) => servicesData.find((item) => item.id === s))
+    .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
   return (
     <div className="min-h-screen bg-[#f8fafd] text-slate-900 flex flex-col justify-between selection:bg-blue-100 selection:text-blue-900 relative overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+
       {/* Top Sticky Glassmorphic Header */}
       <header className="w-full border-b border-slate-200/80 bg-white/85 backdrop-blur-xl sticky top-0 z-40">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 flex items-center justify-between gap-4">
@@ -88,7 +193,7 @@ export default async function SingleServicePage({ params }: ServicePageProps) {
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600/15 via-blue-500/10 to-transparent p-1.5 border border-blue-500/25 flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform duration-300">
               <Image
                 src="/0rbb.png"
-                alt="Orbiverse"
+                alt="Orbiverse logo"
                 width={36}
                 height={36}
                 className="w-full h-full object-contain"
@@ -102,7 +207,7 @@ export default async function SingleServicePage({ params }: ServicePageProps) {
 
           <div className="flex items-center gap-3 sm:gap-5">
             <Link
-              href="/#services"
+              href="/services"
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#101b96] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -121,7 +226,7 @@ export default async function SingleServicePage({ params }: ServicePageProps) {
               href="/drift-audit"
               className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#101b96] hover:bg-[#0c1575] text-white shadow-sm hover:shadow-md transition-all"
             >
-              <span>Free Drift Audit</span>
+              <span>Get your growth plan</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -153,7 +258,7 @@ export default async function SingleServicePage({ params }: ServicePageProps) {
             </Link>
             <span>/</span>
             <Link
-              href="/#services"
+              href="/services"
               className="hover:text-[#101b96] transition-colors"
             >
               Services
@@ -163,15 +268,14 @@ export default async function SingleServicePage({ params }: ServicePageProps) {
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Copy */}
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#101b96] text-xs font-extrabold uppercase tracking-wider mb-5 border border-blue-200/70">
                 <Sparkles className="w-3.5 h-3.5 text-[#10b981]" />
-                <span>{service.categoryLabel}</span>
+                <span>{service.categoryLabel} · SERVICE #{service.number}</span>
               </div>
 
               <h1 className="font-heading font-black tracking-[-0.035em] text-3xl sm:text-5xl lg:text-[54px] text-slate-950 leading-[1.12] mb-5">
-                {service.title}
+                {service.h1}
               </h1>
 
               <p className="text-lg sm:text-xl font-bold text-[#101b96] mb-4 leading-snug">
@@ -184,10 +288,10 @@ export default async function SingleServicePage({ params }: ServicePageProps) {
 
               <div className="flex flex-wrap items-center gap-3.5">
                 <Link
-                  href={service.ctaHref || "/drift-audit"}
+                  href="/drift-audit"
                   className="inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm sm:text-base font-bold bg-[#101b96] hover:bg-[#0c1575] text-white shadow-lg shadow-blue-900/25 hover:scale-[1.02] active:scale-95 transition-all"
                 >
-                  <span>{service.ctaLabel}</span>
+                  <span>Get your growth plan</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
@@ -207,7 +311,7 @@ export default async function SingleServicePage({ params }: ServicePageProps) {
                 <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80">
                   <Image
                     src={service.image}
-                    alt={service.title}
+                    alt={service.imageAlt}
                     fill
                     className="object-cover object-center"
                     sizes="(max-width: 1024px) 100vw, 560px"
@@ -228,7 +332,6 @@ export default async function SingleServicePage({ params }: ServicePageProps) {
         {/* 3-Pillar Accountability Section */}
         <section className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pb-14 sm:pb-20">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* The Core Job */}
             <div className="rounded-3xl p-6 sm:p-8 bg-white border border-slate-200/90 shadow-xs">
               <div className="w-11 h-11 rounded-2xl bg-blue-50 text-[#101b96] flex items-center justify-center mb-5 border border-blue-100">
                 <Target className="w-5 h-5" />
@@ -241,7 +344,6 @@ export default async function SingleServicePage({ params }: ServicePageProps) {
               </p>
             </div>
 
-            {/* What You Can Hold Us To */}
             <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#101b96] to-[#0a115c] text-white border border-[#253dca] shadow-lg shadow-blue-950/15">
               <div className="w-11 h-11 rounded-2xl bg-white/15 text-white flex items-center justify-center mb-5 border border-white/20">
                 <ShieldCheck className="w-5 h-5" />
@@ -254,7 +356,6 @@ export default async function SingleServicePage({ params }: ServicePageProps) {
               </p>
             </div>
 
-            {/* What We Won't Do */}
             <div className="rounded-3xl p-6 sm:p-8 bg-white border border-slate-200/90 shadow-xs">
               <div className="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-5 border border-rose-100">
                 <XCircle className="w-5 h-5" />
@@ -320,7 +421,7 @@ export default async function SingleServicePage({ params }: ServicePageProps) {
               href="/drift-audit"
               className="inline-flex items-center gap-1.5 text-sm font-bold text-[#101b96] hover:underline"
             >
-              <span>Start with a Free Drift Audit</span>
+              <span>Get your growth plan</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -361,16 +462,54 @@ export default async function SingleServicePage({ params }: ServicePageProps) {
           </div>
         </section>
 
-        {/* Explore Other Services */}
-        <section className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
-          <div className="mb-8">
+        {/* FAQ Block */}
+        <section className="relative z-10 bg-white border-y border-slate-200/90 py-14 sm:py-20">
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl mb-10">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-blue-50 text-[#101b96] border border-blue-200/60 mb-3">
+                <HelpCircle className="w-3.5 h-3.5" />
+                Frequently Asked Questions
+              </span>
+              <h2 className="font-heading font-black text-2xl sm:text-4xl text-slate-950 tracking-tight">
+                {service.title} FAQs
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {service.faqs.map((faq) => (
+                <div
+                  key={faq.question}
+                  className="p-6 rounded-2xl bg-[#f8fafd] border border-slate-200/80"
+                >
+                  <h3 className="font-heading font-bold text-base sm:text-lg text-slate-950 mb-2">
+                    {faq.question}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Related Services + Bottom Conversion Strip */}
+        <section className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
             <h2 className="font-heading font-black text-xl sm:text-2xl text-slate-950">
-              Explore other capabilities
+              Related capabilities
             </h2>
+            <Link
+              href="/case-studies"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#101b96] hover:underline"
+            >
+              <span>See Case Studies</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {otherServices.map((other) => (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {relatedServices.map((other) => (
               <Link
                 key={other.id}
                 href={`/services/${other.id}`}
@@ -391,7 +530,6 @@ export default async function SingleServicePage({ params }: ServicePageProps) {
             ))}
           </div>
 
-          {/* Bottom Conversion Strip */}
           <div className="mt-14 rounded-3xl p-6 sm:p-8 md:p-10 bg-white border border-slate-200/90 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-1">
@@ -405,18 +543,21 @@ export default async function SingleServicePage({ params }: ServicePageProps) {
               href="/drift-audit"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm sm:text-base font-bold bg-[#101b96] hover:bg-[#1a25a8] text-white shadow-lg shadow-blue-900/25 hover:scale-105 active:scale-95 transition-all flex-shrink-0"
             >
-              <span>Book Your Free Drift Audit</span>
+              <span>Get your growth plan</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </section>
       </main>
 
-      {/* Clean Subpage Footer */}
       <footer className="border-t border-slate-200/80 bg-white py-6 px-4 sm:px-6 lg:px-8">
         <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© 2026 Orbiverse Media &amp; Strategy LLP. All rights reserved.</p>
           <div className="flex items-center gap-4">
+            <Link href="/services" className="hover:text-[#101b96] transition-colors">
+              All Services
+            </Link>
+            <span>·</span>
             <Link href="/case-studies" className="hover:text-[#101b96] transition-colors">
               Case Studies
             </Link>

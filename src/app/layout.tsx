@@ -4,8 +4,47 @@ import ScrollRevealInit from "@/components/ScrollRevealInit";
 import CtaModal from "@/components/CtaModal";
 
 export const metadata: Metadata = {
-  title: "Orbiverse — Performance-Led Growth Agency | We Bring Marketing Into Orbit",
-  description: "Brand, demand and data, run by one team that answers to one number. Orbiverse turns drift into orbit for high-growth businesses.",
+  metadataBase: new URL("https://www.orbiverse.co"),
+  title: "Orbiverse | Marketers Who Build & Scale Businesses",
+  description:
+    "Brand, demand and data, run by one team that answers to one number. Orbiverse turns drift into orbit for high-growth businesses.",
+  keywords: [
+    "growth marketing agency",
+    "performance marketing agency India",
+    "digital marketing agency Hyderabad",
+    "SEO and AEO agency",
+    "Next.js web development company",
+  ],
+  alternates: {
+    canonical: "https://www.orbiverse.co",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    type: "website",
+    url: "https://www.orbiverse.co",
+    siteName: "Orbiverse",
+    title: "Orbiverse | Marketers Who Build & Scale Businesses",
+    description:
+      "Brand, demand and data, run by one team that answers to one number. Orbiverse turns drift into orbit for high-growth businesses.",
+    images: [
+      {
+        url: "/0rbb.png",
+        width: 512,
+        height: 512,
+        alt: "Orbiverse — Growth Marketing & Web Engineering Agency",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Orbiverse | Marketers Who Build & Scale Businesses",
+    description:
+      "Brand, demand and data, run by one team that answers to one number. Orbiverse turns drift into orbit for high-growth businesses.",
+    images: ["/0rbb.png"],
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

@@ -1,0 +1,20 @@
+# Orbiverse Media & Strategy LLP
+
+> Growth marketing agency and web engineering team based in Hyderabad, India, serving ambitious brands across India and worldwide.
+
+## Core Pages
+- [Home](https://www.orbiverse.co): Marketers who build and scale businesses with brand, demand, web engineering, and revenue attribution.
+- [Services Hub](https://www.orbiverse.co/services): Full-funnel growth marketing and engineering capabilities.
+- [Case Studies](https://www.orbiverse.co/case-studies): Selected client projects across D2C e-commerce, wellness, fashion, B2B analytics, and sports nutrition.
+- [Get Your Growth Plan](https://www.orbiverse.co/drift-audit): Book a 30-minute diagnostic session and 48-hour growth audit.
+
+## Service Pages
+- [Performance Marketing & Paid Ads](https://www.orbiverse.co/services/performance-marketing): Google, Meta, YouTube, and LinkedIn ads measured on net pipeline revenue.
+- [Conversion Rate Optimization (CRO)](https://www.orbiverse.co/services/conversion-rate-optimization): Landing page engineering, A/B testing, and checkout optimization.
+- [Technical SEO & Search Authority](https://www.orbiverse.co/services/seo): Core Web Vitals, commercial keyword strategy, and authoritative backlinks.
+- [Brand Positioning & Creative Engine](https://www.orbiverse.co/services/branding-creative): Brand strategy, visual identity, and high-velocity ad creative production.
+- [Autonomous AI & CRM Pipeline Velocity](https://www.orbiverse.co/services/ai-automation-crm): AI lead qualification, WhatsApp automation, and HubSpot/Salesforce CRM pipelines.
+- [Full-Stack Web & Next.js Applications](https://www.orbiverse.co/services/web-development): Fast, SEO-ready websites and web apps built on Next.js, React, and WordPress.
+- [UI/UX Product Design & Systems](https://www.orbiverse.co/services/ui-ux-design): User research, wireframes, Figma prototypes, and scalable product design systems.
+- [AEO & GEO – AI Search Visibility](https://www.orbiverse.co/services/aeo-geo): Answer Engine and Generative Engine Optimization for ChatGPT, Perplexity, Gemini, and Google AI Overviews.
+- [E-Commerce & Digital Storefronts](https://www.orbiverse.co/services/ecommerce-development): High-speed Shopify, WooCommerce, and headless Next.js stores built to sell.

@@ -16,9 +16,51 @@ import WorkWithUsToggleSection from "@/components/WorkWithUsToggleSection";
 import { ArrowRight } from "lucide-react";
 import { openCtaModal } from "@/components/CtaModal";
 
+const HOMEPAGE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.orbiverse.co/#organization",
+      name: "Orbiverse Media & Strategy LLP",
+      alternateName: "Orbiverse",
+      url: "https://www.orbiverse.co",
+      logo: "https://www.orbiverse.co/0rbb.png",
+      email: "hello@orbiverse.co",
+      sameAs: [
+        "https://instagram.com/orbiverse.co",
+        "https://linkedin.com/company/orbiverse-co",
+        "https://youtube.com/@orbiverse-co",
+        "https://facebook.com/orbiverse.co",
+      ],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://www.orbiverse.co/#service",
+      name: "Orbiverse Media & Strategy LLP",
+      url: "https://www.orbiverse.co",
+      image: "https://www.orbiverse.co/0rbb.png",
+      email: "hello@orbiverse.co",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Hyderabad",
+        addressCountry: "IN",
+      },
+      areaServed: ["India", "Worldwide"],
+      parentOrganization: {
+        "@id": "https://www.orbiverse.co/#organization",
+      },
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOMEPAGE_JSON_LD) }}
+      />
       <Navbar />
 
       <main className="flex-1 relative overflow-x-clip w-full">

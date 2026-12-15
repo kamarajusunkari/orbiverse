@@ -113,21 +113,21 @@ export default function Footer() {
               <span className="text-xs font-bold uppercase tracking-wider text-slate-900">
                 Capabilities
               </span>
-              <a href="#services" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
+              <Link href="/services/performance-marketing" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
                 Paid Media &amp; PPC
-              </a>
-              <a href="#services" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
-                Full-Stack Apps
-              </a>
-              <a href="#services" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
-                UI/UX &amp; 3D Design
-              </a>
-              <a href="#services" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
+              </Link>
+              <Link href="/services/web-development" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
+                Full-Stack Web Apps
+              </Link>
+              <Link href="/services/ui-ux-design" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
+                UI/UX Product Design
+              </Link>
+              <Link href="/services/conversion-rate-optimization" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
                 CRO &amp; Funnels
-              </a>
-              <a href="#services" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
-                Measurable Attribution
-              </a>
+              </Link>
+              <Link href="/services/aeo-geo" className="text-sm text-slate-600 hover:text-[#101b96] transition-colors">
+                AEO &amp; GEO AI Search
+              </Link>
             </div>
 
             {/* Col 4: Social */}
