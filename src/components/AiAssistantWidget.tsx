@@ -7,8 +7,6 @@ import {
   Check,
   CheckCircle2,
   Copy,
-  MessageSquare,
-  Phone,
   PhoneCall,
   RotateCcw,
   Send,
@@ -25,7 +23,7 @@ const INITIAL_MESSAGE: Message = {
   id: "welcome",
   role: "assistant",
   content:
-    "Hi! I'm Orbit AI. Ask me anything about our Paid Ads, CRO, SEO, AEO & GEO, Web Development, Pricing, or Case Studies.\n\nFor custom help right away, call or WhatsApp +91 79970 49099.",
+    "Hi! I'm Orbit AI. Ask me anything about our Paid Ads, CRO, SEO, AEO & GEO, Web Development, Pricing, or Case Studies.",
 };
 
 const QUICK_PROMPTS = [
@@ -252,7 +250,7 @@ export default function AiAssistantWidget() {
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-300 leading-tight mt-0.5">
-                  Instant help · +91 79970 49099
+                  Instant help for all queries
                 </p>
               </div>
             </div>
@@ -281,22 +279,13 @@ export default function AiAssistantWidget() {
 
           {/* Quick Utility Action Bar */}
           <div className="px-3.5 py-2 bg-[#B0E0E6]/25 border-b border-[#B0E0E6]/60 flex items-center gap-2 overflow-x-auto no-scrollbar">
-            <a
-              href="tel:+917997049099"
+            <Link
+              href="/services"
+              onClick={() => setIsOpen(false)}
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-[#101063] text-[11px] font-bold text-[#101063] whitespace-nowrap transition-colors"
             >
-              <Phone className="w-3 h-3" />
-              <span>Call +91 79970 49099</span>
-            </a>
-            <a
-              href="https://wa.me/917997049099?text=Hi%20Orbiverse%2C%20I%20need%20help%20with%20a%20project."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-[#101063] text-[11px] font-bold text-[#101063] whitespace-nowrap transition-colors"
-            >
-              <MessageSquare className="w-3 h-3" />
-              <span>WhatsApp</span>
-            </a>
+              <span>All Services</span>
+            </Link>
             <button
               type="button"
               onClick={() => setShowCallbackForm((v) => !v)}
@@ -309,6 +298,13 @@ export default function AiAssistantWidget() {
               <PhoneCall className="w-3 h-3" />
               <span>Request Callback</span>
             </button>
+            <Link
+              href="/contact"
+              onClick={() => setIsOpen(false)}
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#101063] text-white text-[11px] font-bold whitespace-nowrap hover:bg-[#0b0b47] transition-colors"
+            >
+              <span>Contact Form</span>
+            </Link>
           </div>
 
           {/* Inline Callback Mini-Form */}
@@ -467,7 +463,7 @@ export default function AiAssistantWidget() {
 
           {/* Footer Strip */}
           <div className="px-4 py-2 bg-[#f8fafd] border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-            <span>Custom Help: +91 79970 49099</span>
+            <span>Powered by Orbit AI</span>
             <Link
               href="/drift-audit"
               onClick={() => setIsOpen(false)}

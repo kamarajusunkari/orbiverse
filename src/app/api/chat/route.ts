@@ -24,7 +24,11 @@ All 9 Services (/services):
 9. E-Commerce & Digital Storefronts (/services/ecommerce-development)
 
 Other Pages: /case-studies, /drift-audit, /contact, /faq.
-Always keep answers concise, helpful, and include +91 79970 49099 for custom help.`;
+
+Guidelines:
+- Keep answers concise, clear, and helpful.
+- Do NOT mention the phone number in regular answers when you can already answer the question.
+- ONLY suggest calling or WhatsApping +91 79970 49099 (or emailing hello@orbiverse.co) when you cannot fully answer a custom/specific request, or when the user explicitly asks for custom help, pricing quotes, or how to contact the team.`;
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -34,33 +38,27 @@ interface ChatMessage {
 function getSmartPrebuiltReply(rawQuery: string): string {
   const q = rawQuery.toLowerCase().trim();
 
-  // 1. Greetings
   if (/^(hi|hello|hey|hii|hola|namaste|good morning|good afternoon|good evening)\b/.test(q)) {
-    return `Hello! Welcome to Orbiverse. I'm Orbit AI — I can help you with our 9 growth & engineering services (/services), case studies (/case-studies), pricing, or booking a Growth Plan (/drift-audit).\n\nFor immediate custom help, call or WhatsApp +91 79970 49099.`;
+    return `Hello! Welcome to Orbiverse. I'm Orbit AI — I can help you with our 9 growth & engineering services (/services), case studies (/case-studies), FAQs (/faq), or booking a Growth Plan (/drift-audit). What would you like to know?`;
   }
 
-  // 2. Contact / Phone / Location / Custom Help
   if (/(contact|phone|call|whatsapp|number|email|address|location|hyderabad|office|reach|talk|human|custom help)/.test(q)) {
     return `Here is how you can reach our team directly:\n• Call / WhatsApp: +91 79970 49099\n• Email: hello@orbiverse.co\n• Location: Hyderabad, Telangana, India (Working Worldwide)\n• Inquiry Form: /contact\n\nYou can also book a 30-minute Growth Plan session at /drift-audit.`;
   }
 
-  // 3. Pricing / Cost / Retainer / Quote
   if (/(price|pricing|cost|budget|quote|retainer|fee|charge|how much|package)/.test(q)) {
     return `We structure engagements in two transparent ways:\n• Milestone-Based Builds: Fixed scope for Next.js/Shopify websites, UI/UX systems, and CRM/CAPI setups.\n• Monthly Growth Retainers: Aligned to net pipeline revenue, verified ROAS, and 60-day sprint KPIs.\n\nFor a custom quote tailored to your goals, call/WhatsApp +91 79970 49099 or request a plan at /drift-audit.`;
   }
 
-  // 4. Drift Audit / Growth Plan
   if (/(drift|audit|growth plan|free audit|consultation|strategy call|book)/.test(q)) {
-    return `Our Growth Plan (Drift Audit) is a 30-minute diagnostic session delivered within 48 hours:\n• Live Drift Map showing where ad spend or funnel traffic is leaking\n• Server-side CAPI & GA4 tracking check\n• Top 3 prioritized ROI fixes you can keep whether we partner or not\n\nBook yours at /drift-audit or call +91 79970 49099.`;
+    return `Our Growth Plan (Drift Audit) is a 30-minute diagnostic session delivered within 48 hours:\n• Live Drift Map showing where ad spend or funnel traffic is leaking\n• Server-side CAPI & GA4 tracking check\n• Top 3 prioritized ROI fixes you can keep whether we partner or not\n\nBook yours directly at /drift-audit.`;
   }
 
-  // 5. Case Studies / Portfolio / Work / Clients
   if (/(case stud|portfolio|work|project|client|example|naturalth|ayuronix|cattorini|consciento|anthlete|forestique)/.test(q)) {
     const names = CASE_STUDIES.map((c) => `${c.title} (${c.category})`).join(", ");
-    return `We've built and scaled digital experiences for ambitious brands including: ${names}.\n\nBrowse all projects with category filters at /case-studies, or call +91 79970 49099 to discuss a similar build.`;
+    return `We've built and scaled digital experiences for ambitious brands including: ${names}.\n\nBrowse all projects with category filters at /case-studies.`;
   }
 
-  // 6. Specific Service Matching
   const serviceMatchers: { pattern: RegExp; id: string }[] = [
     { pattern: /(paid ad|meta|facebook|instagram|google ad|ppc|youtube ad|linkedin ad|roas|performance marketing)/, id: "performance-marketing" },
     { pattern: /(cro|conversion|landing page|checkout|a\/b test|funnel)/, id: "conversion-rate-optimization" },
@@ -78,17 +76,15 @@ function getSmartPrebuiltReply(rawQuery: string): string {
       const svc = servicesData.find((s) => s.id === matcher.id);
       if (svc) {
         const topDeliverables = svc.deliverables.slice(0, 4).map((d) => `• ${d}`).join("\n");
-        return `${svc.title} (/services/${svc.id}):\n${svc.desc}\n\nKey Deliverables:\n${topDeliverables}\n\nWant a custom plan? Visit /drift-audit or call +91 79970 49099.`;
+        return `${svc.title} (/services/${svc.id}):\n${svc.desc}\n\nKey Deliverables:\n${topDeliverables}\n\nExplore more or book a Growth Plan at /drift-audit.`;
       }
     }
   }
 
-  // 7. All Services Overview
   if (/(service|what do you do|offer|capabilit|help me with|agency)/.test(q)) {
-    return `Orbiverse offers 9 core growth & engineering services (/services):\n• Performance Marketing & Paid Ads (/services/performance-marketing)\n• Conversion Rate Optimization (/services/conversion-rate-optimization)\n• Technical SEO (/services/seo) & AEO/GEO AI Search (/services/aeo-geo)\n• Brand & Creative (/services/branding-creative)\n• Full-Stack Web (/services/web-development), UI/UX (/services/ui-ux-design) & E-Commerce (/services/ecommerce-development)\n• Autonomous AI & CRM (/services/ai-automation-crm)\n\nNeed help picking the right mix? Call +91 79970 49099.`;
+    return `Orbiverse offers 9 core growth & engineering services (/services):\n• Performance Marketing & Paid Ads (/services/performance-marketing)\n• Conversion Rate Optimization (/services/conversion-rate-optimization)\n• Technical SEO (/services/seo) & AEO/GEO AI Search (/services/aeo-geo)\n• Brand & Creative (/services/branding-creative)\n• Full-Stack Web (/services/web-development), UI/UX (/services/ui-ux-design) & E-Commerce (/services/ecommerce-development)\n• Autonomous AI & CRM (/services/ai-automation-crm)\n\nClick any link above to explore deliverables.`;
   }
 
-  // 8. Search FAQs by keyword overlap
   const words = q.split(/\s+/).filter((w) => w.length > 3);
   if (words.length > 0) {
     let bestFaq = null;
@@ -103,11 +99,10 @@ function getSmartPrebuiltReply(rawQuery: string): string {
     }
     if (bestFaq && bestScore >= 1) {
       const linkNote = bestFaq.serviceHref ? `\n\nLearn more at ${bestFaq.serviceHref}` : "";
-      return `${bestFaq.question}\n${bestFaq.answer}${linkNote}\n\nFor custom help, call or WhatsApp +91 79970 49099.`;
+      return `${bestFaq.question}\n${bestFaq.answer}${linkNote}`;
     }
   }
 
-  // 9. Smart General Fallback (never an error message)
   return `I can help you explore our services (/services), view client case studies (/case-studies), browse all FAQs (/faq), or book a 48-hour Growth Plan (/drift-audit).\n\nFor immediate custom assistance with your project, call or WhatsApp +91 79970 49099, email hello@orbiverse.co, or submit your brief at /contact.`;
 }
 
@@ -128,38 +123,41 @@ export async function POST(req: NextRequest) {
     const lastUserMessage =
       [...messages].reverse().find((m) => m.role === "user")?.content || "";
 
-    const apiKey = process.env.OPENAI_API_KEY;
+    const apiKey = process.env.GEMINI_API_KEY;
     if (apiKey) {
       try {
-        const openAiRes = await fetch(
-          "https://api.openai.com/v1/chat/completions",
+        const geminiRes = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(
+            apiKey
+          )}`,
           {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              Authorization: `Bearer ${apiKey}`,
             },
             body: JSON.stringify({
-              model: "gpt-4o-mini",
-              temperature: 0.45,
-              max_tokens: 500,
-              messages: [
-                { role: "system", content: SYSTEM_PROMPT },
-                ...messages.map((m) => ({
-                  role: m.role === "assistant" ? "assistant" : "user",
-                  content: String(m.content || "").slice(0, 1500),
-                })),
-              ],
+              systemInstruction: {
+                parts: [{ text: SYSTEM_PROMPT }],
+              },
+              contents: messages.map((m) => ({
+                role: m.role === "assistant" ? "model" : "user",
+                parts: [{ text: String(m.content || "").slice(0, 1500) }],
+              })),
+              generationConfig: {
+                temperature: 0.45,
+                maxOutputTokens: 500,
+              },
             }),
           }
         );
 
-        if (openAiRes.ok) {
-          const data = await openAiRes.json();
-          const aiReply = data?.choices?.[0]?.message?.content?.trim();
-          if (aiReply) {
+        if (geminiRes.ok) {
+          const data = await geminiRes.json();
+          const geminiReply =
+            data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+          if (geminiReply) {
             return NextResponse.json(
-              { reply: aiReply, source: "ai" },
+              { reply: geminiReply, source: "gemini" },
               { status: 200 }
             );
           }
@@ -169,7 +167,6 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // Seamless prebuilt intelligent response if AI is unavailable/out of quota
     const prebuiltReply = getSmartPrebuiltReply(String(lastUserMessage));
     return NextResponse.json(
       { reply: prebuiltReply, source: "prebuilt" },
