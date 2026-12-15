@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight, ChevronDown, ArrowRight } from "lucide-react";
 import { openCtaModal } from "@/components/CtaModal";
 
@@ -29,6 +30,7 @@ const SERVICE_MENU_GROUPS = [
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
@@ -45,6 +47,11 @@ export default function Navbar() {
 
     const onIntroReady = () => setIntroReady(true);
     const onLogoSettled = () => setLogoSettled(true);
+
+    if (pathname !== "/") {
+      setIntroReady(true);
+      setLogoSettled(true);
+    }
 
     window.addEventListener("orbiverse:intro-ready", onIntroReady);
     window.addEventListener("orbiverse:logo-settled", onLogoSettled);
@@ -81,7 +88,7 @@ export default function Navbar() {
     { name: "Our Work", href: "/#case-studies" },
     { name: "Case Studies", href: "/case-studies" },
     { name: "Process", href: "/#process" },
-    { name: "FAQ", href: "/#faq" },
+    { name: "Contact", href: "/contact" },
   ];
 
   return (
