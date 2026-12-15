@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ClientsSection from "@/components/ClientsSection";
 import {
   CheckCircle2,
   ExternalLink,
@@ -369,8 +370,13 @@ export default function ContactPageClient() {
           </div>
         </section>
 
+        {/* Client Logos Marquee (Black & White Editorial Strip) */}
+        <section className="mt-12 sm:mt-16 border-t border-slate-100">
+          <ClientsSection />
+        </section>
+
         {/* FAQ It Up! Section */}
-        <section className="mt-16 sm:mt-24 pt-12 border-t border-slate-200/80">
+        <section className="mt-6 sm:mt-10 pt-12 border-t border-slate-200/80">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
             {/* Left Column */}
             <div className="md:col-span-5">
