@@ -4,19 +4,12 @@ import React, { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import { openCtaModal } from "@/components/CtaModal";
 
+const BRAND_LETTERS = ["O", "R", "B", "I", "V", "E", "R", "S", "E"];
+
 export default function HeroSection() {
-  const [isPreloadComplete, setIsPreloadComplete] = useState(false);
-  const [isPreloadLeaving, setIsPreloadLeaving] = useState(false);
-  const [isLogoDocked, setIsLogoDocked] = useState(false);
-  const [isLogoSettled, setIsLogoSettled] = useState(false);
-  const [isIntroReady, setIsIntroReady] = useState(false);
-  const [dockCoords, setDockCoords] = useState<{
-    top: number;
-    left: number;
-    width: number;
-    height: number;
-  } | null>(null);
-  const hasFinishedRef = useRef(false);
+  const [revealPhase, setRevealPhase] = useState<
+    "letters" | "moveToTop" | "done"
+  >("letters");
 
   const textContainerRef = useRef<HTMLDivElement>(null);
   const bgImageRef = useRef<HTMLDivElement>(null);
@@ -56,127 +49,89 @@ export default function HeroSection() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Synchronized two-stage reveal (slow, graceful glide):
+  // 1) Letters slide into place at center (~0 - 1700ms)
+  // 2) Wordmark panel moves slowly up while Hero section rises smoothly to top: 0 (~1700 - 4150ms)
   useEffect(() => {
-    const finish = () => {
-      if (hasFinishedRef.current) return;
-      hasFinishedRef.current = true;
-
-      // Measure exact header logo dock location dynamically
-      const dockEl = document.getElementById("header-logo-dock");
-      if (dockEl) {
-        const rect = dockEl.getBoundingClientRect();
-        setDockCoords({
-          top: rect.top,
-          left: rect.left,
-          width: rect.width,
-          height: rect.height,
-        });
-      } else {
-        const isMobile = window.innerWidth < 640;
-        const isTablet = window.innerWidth < 768;
-        const size = isMobile ? 48 : isTablet ? 56 : 68;
-        const top = isMobile ? 18 : isTablet ? 24 : 28;
-        const left = 24;
-        setDockCoords({ top, left, width: size, height: size });
-      }
-
-      setIsPreloadLeaving(true);
-      setIsLogoDocked(true);
-
-      // Notify Navbar and page that intro logo is docking
+    const moveTimer = setTimeout(() => {
+      setRevealPhase("moveToTop");
       if (typeof window !== "undefined") {
         window.dispatchEvent(new CustomEvent("orbiverse:intro-ready"));
+        window.dispatchEvent(new CustomEvent("orbiverse:logo-settled"));
         document.body.classList.add("intro-ready");
         document.body.classList.add("preload-complete");
       }
-      setIsIntroReady(true);
+    }, 1700);
 
-      // Logo glides to navbar position, then settles cleanly
-      setTimeout(() => {
-        setIsLogoSettled(true);
-        setIsPreloadComplete(true);
-        if (typeof window !== "undefined") {
-          window.dispatchEvent(new CustomEvent("orbiverse:logo-settled"));
-        }
-      }, 1150);
-    };
-
-    const timer = setTimeout(finish, 450);
+    const doneTimer = setTimeout(() => {
+      setRevealPhase("done");
+    }, 4150);
 
     return () => {
-      clearTimeout(timer);
+      clearTimeout(moveTimer);
+      clearTimeout(doneTimer);
     };
   }, []);
 
   return (
     <>
       {/* ==================================================================== */}
-      {/* 1. LOGO-ONLY INTRO BACKDROP (NO LOADBAR OR COUNTER)                  */}
+      {/* 1. INTRO WORDMARK PANEL (MOVES UP AS HERO RISES BELOW IT TO TOP 0)   */}
       {/* ==================================================================== */}
-      {!isPreloadComplete && (
+      {revealPhase !== "done" && (
         <div
-          className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-white transition-opacity duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            isPreloadLeaving ? "opacity-0 pointer-events-none" : "opacity-100"
-          }`}
-          aria-label="Orbiverse Intro"
+          aria-label="Orbiverse Intro Reveal"
+          className={`fixed inset-0 z-50 bg-white flex items-center justify-center overflow-hidden pointer-events-none transition-transform duration-[2400ms] ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform ${revealPhase === "moveToTop" ? "-translate-y-full" : "translate-y-0"
+            }`}
         >
-          {/* Subtle celestial soft-blue ambient glow */}
-          <div className="absolute w-[520px] h-[520px] rounded-full bg-[#101063]/8 blur-[140px] pointer-events-none" />
-        </div>
-      )}
+          <div className="absolute w-[320px] h-[320px] sm:w-[540px] sm:h-[540px] rounded-full bg-[#B0E0E6]/30 blur-[120px]" />
 
-      {/* FLYING/GLIDING LOGO */}
-      {!isLogoSettled && (
-        <div
-          id="gliding-logo"
-          style={
-            isLogoDocked && dockCoords
-              ? {
-                  position: "fixed",
-                  top: `${dockCoords.top}px`,
-                  left: `${dockCoords.left}px`,
-                  width: `${dockCoords.width}px`,
-                  height: `${dockCoords.height}px`,
-                  transform: "translate(0, 0)",
-                  transition: "all 1.25s cubic-bezier(0.16, 1, 0.3, 1)",
-                  zIndex: 70,
-                  pointerEvents: "none",
-                  opacity: 1,
-                }
-              : {
-                  position: "fixed",
-                  top: "50%",
-                  left: "50%",
-                  width: "clamp(120px, 18vw, 160px)",
-                  height: "clamp(120px, 18vw, 160px)",
-                  transform: "translate(-50%, -50%)",
-                  transition: "all 1.25s cubic-bezier(0.16, 1, 0.3, 1)",
-                  zIndex: 70,
-                  pointerEvents: "none",
-                  opacity: 1,
-                }
-          }
-        >
-          <div className="relative w-full h-full">
-            <Image
-              src="/0rbb.png"
-              alt="Orbiverse"
-              fill
-              priority
-              className="object-contain filter brightness-105 drop-shadow-md"
-            />
+          <div className="relative z-10 w-full px-[10px] sm:px-[30px] flex items-center justify-center">
+            <div
+              className="w-full flex items-center justify-center overflow-hidden py-2"
+              aria-label="ORBIVERSE"
+            >
+              {BRAND_LETTERS.map((letter, idx) => (
+                <span
+                  key={`${letter}-${idx}`}
+                  style={{ animationDelay: `${120 + idx * 75}ms` }}
+                  className="inline-block font-heading font-black leading-none tracking-[-0.02em] text-[15.5vw] sm:text-[15vw] lg:text-[15.2vw] text-[#101063] animate-letter-slide-in opacity-0 select-none"
+                >
+                  {letter}
+                </span>
+              ))}
+            </div>
           </div>
+
+          <style jsx>{`
+            @keyframes letterSlideIn {
+              0% {
+                opacity: 0;
+                transform: translate3d(0, 115%, 0);
+              }
+              100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+              }
+            }
+            .animate-letter-slide-in {
+              animation: letterSlideIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            }
+          `}</style>
         </div>
       )}
 
       {/* ==================================================================== */}
-      {/* 2. STICKY HERO SECTION (LIGHT THEME ONLY, 100% CENTERED ON MOBILE)   */}
+      {/* 2. STICKY HERO SECTION (ATTACHED BELOW INTRO, RISES TO TOP 0)        */}
       {/* ==================================================================== */}
       <section
         id="hero"
-        className={`sticky top-0 z-0 w-full h-[100dvh] min-h-[640px] flex items-center justify-center bg-white overflow-hidden transition-opacity duration-700 ${
-          isIntroReady ? "opacity-100" : "opacity-0"
-        }`}
+        className={`sticky top-0 z-0 w-full h-[100dvh] min-h-[640px] flex items-center justify-center bg-white overflow-hidden transition-transform duration-[2400ms] ease-[cubic-bezier(0.32,0.72,0,1)] ${revealPhase === "letters"
+            ? "translate-y-[100dvh] will-change-transform"
+            : revealPhase === "moveToTop"
+              ? "translate-y-0 will-change-transform"
+              : ""
+          }`}
       >
         {/* CELESTIAL BACKGROUND BANNER */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden select-none">
@@ -225,7 +180,7 @@ export default function HeroSection() {
                 <span>We bring it into </span>
                 <span className="relative inline-block">
                   <span className="relative z-10">orbit.</span>
-                  
+
                   {/* REAL CELESTIAL ORBIT ANIMATION */}
                   <svg
                     viewBox="0 0 260 100"

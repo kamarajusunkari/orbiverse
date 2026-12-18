@@ -66,8 +66,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="light scroll-smooth" data-theme="light" style={{ colorScheme: "light" }}>
+    <html lang="en" suppressHydrationWarning className="light scroll-smooth" data-theme="light" style={{ colorScheme: "light" }}>
       <head>
+        <meta name="google-site-verification" content="Pm34b14te6yib84I0Vr1gS8oUY9v4TiA543Ab6WZ9zY" />
         <meta name="color-scheme" content="light" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -82,6 +83,7 @@ export default function RootLayout({
         />
       </head>
       <body
+        suppressHydrationWarning
         className="min-h-screen flex flex-col antialiased selection:bg-[#B0E0E6] selection:text-[#101063] bg-white text-black overflow-x-clip w-full relative"
       >
         <ScrollRevealInit />
