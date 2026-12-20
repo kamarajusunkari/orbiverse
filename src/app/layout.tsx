@@ -78,7 +78,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400;1,600;1,700&family=Poppins:wght@500;600;700;800&family=Questrial&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,300..900&family=Playfair+Display:ital,wght@0,600;1,400;1,600;1,700&family=Poppins:wght@500;600;700;800&family=Questrial&display=swap"
           rel="stylesheet"
         />
       </head>

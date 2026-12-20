@@ -1,306 +1,239 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
-import Image from "next/image";
-import { openCtaModal } from "@/components/CtaModal";
+import React, { useEffect, useRef } from "react";
+import { openCtaModal } from "./CtaModal";
 
-const BRAND_LETTERS = ["O", "R", "B", "I", "V", "E", "R", "S", "E"];
+const HERO_VIDEO_URL =
+  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260818_072341_50851634-bbc3-4c33-9acc-7647d4db44aa.mp4";
 
 export default function HeroSection() {
-  const [revealPhase, setRevealPhase] = useState<
-    "letters" | "moveToTop" | "done"
-  >("letters");
+  const sectionRef = useRef<HTMLElement>(null);
 
-  const textContainerRef = useRef<HTMLDivElement>(null);
-  const bgImageRef = useRef<HTMLDivElement>(null);
-
-  // Parallax scroll effect: sticky hero background stays pinned, text drifts and slowly fades off as next section slides over
   useEffect(() => {
-    let ticking = false;
+    window.dispatchEvent(new CustomEvent("orbiverse:intro-ready"));
+    window.dispatchEvent(new CustomEvent("orbiverse:logo-settled"));
 
-    const handleScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          const scrollY = window.scrollY;
-          const maxRange = (window.innerHeight || 800) * 0.75;
-          const p = Math.min(1, Math.max(0, scrollY / maxRange));
+    const root = sectionRef.current;
+    if (!root) return;
 
-          // Hero text drifts upwards and slowly fades off cleanly to 0
-          if (textContainerRef.current) {
-            const translateY = scrollY * 0.28;
-            const opacity = Math.max(0, 1 - p * 1.2);
-            textContainerRef.current.style.transform = `translate3d(0, ${translateY}px, 0)`;
-            textContainerRef.current.style.opacity = `${opacity}`;
+    const appearEls = Array.from(root.querySelectorAll<HTMLElement>(".hero-appear"));
+    const cleanups: Array<() => void> = [];
+
+    appearEls.forEach((el) => {
+      const onEnd = () => el.classList.add("is-in");
+      el.addEventListener("animationend", onEnd, { once: true });
+      cleanups.push(() => el.removeEventListener("animationend", onEnd));
+    });
+
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        appearEls.forEach((el) => {
+          const anims = typeof el.getAnimations === "function" ? el.getAnimations() : [];
+          const active = anims.some(
+            (a) => a.playState === "running" || a.playState === "finished"
+          );
+          if (!active) {
+            el.classList.add("is-in");
           }
-
-          // Celestial background stays sticky with gentle depth drift
-          if (bgImageRef.current) {
-            const bgTranslateY = scrollY * 0.12;
-            bgImageRef.current.style.transform = `translate3d(0, ${bgTranslateY}px, 0)`;
-          }
-
-          ticking = false;
         });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Synchronized two-stage reveal (slow, graceful glide):
-  // 1) Letters slide into place at center (~0 - 1700ms)
-  // 2) Wordmark panel moves slowly up while Hero section rises smoothly to top: 0 (~1700 - 4150ms)
-  useEffect(() => {
-    const moveTimer = setTimeout(() => {
-      setRevealPhase("moveToTop");
-      if (typeof window !== "undefined") {
-        window.dispatchEvent(new CustomEvent("orbiverse:intro-ready"));
-        window.dispatchEvent(new CustomEvent("orbiverse:logo-settled"));
-        document.body.classList.add("intro-ready");
-        document.body.classList.add("preload-complete");
-      }
-    }, 1700);
-
-    const doneTimer = setTimeout(() => {
-      setRevealPhase("done");
-    }, 4150);
+      });
+    });
 
     return () => {
-      clearTimeout(moveTimer);
-      clearTimeout(doneTimer);
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+      cleanups.forEach((fn) => fn());
     };
   }, []);
 
   return (
-    <>
-      {/* ==================================================================== */}
-      {/* 1. INTRO WORDMARK PANEL (MOVES UP AS HERO RISES BELOW IT TO TOP 0)   */}
-      {/* ==================================================================== */}
-      {revealPhase !== "done" && (
+    <section
+      ref={sectionRef}
+      id="hero"
+      className="hero-vesper-root sticky top-0 z-0 w-full h-[700px] flex flex-col justify-between overflow-hidden bg-white text-[#101063] select-none"
+      style={{
+        background:
+          "radial-gradient(ellipse 90% 70% at 50% 25%, rgba(176, 224, 230, 0.35) 0%, rgba(255, 255, 255, 0.96) 62%, #ffffff 100%)",
+        color: "#101063",
+      }}
+    >
+      {/* White & Sky-Blue shaded animated video layer */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden isolate bg-white">
+        <video
+          src={HERO_VIDEO_URL}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          className="w-full h-full object-cover object-center grayscale invert contrast-125 brightness-110"
+        />
+        {/* Screen sky-blue over the inverted video so dark motion turns pure sky blue while white stays white */}
         <div
-          aria-label="Orbiverse Intro Reveal"
-          className={`fixed inset-0 z-50 bg-white flex items-center justify-center overflow-hidden pointer-events-none transition-transform duration-[2400ms] ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform ${revealPhase === "moveToTop" ? "-translate-y-full" : "translate-y-0"
-            }`}
-        >
-          <div className="absolute w-[320px] h-[320px] sm:w-[540px] sm:h-[540px] rounded-full bg-[#B0E0E6]/30 blur-[120px]" />
+          className="absolute inset-0 pointer-events-none mix-blend-screen"
+          style={{ backgroundColor: "#38bdf8" }}
+        />
+      </div>
 
-          <div className="relative z-10 w-full px-[10px] sm:px-[30px] flex items-center justify-center">
-            <div
-              className="w-full flex items-center justify-center overflow-hidden py-2"
-              aria-label="ORBIVERSE"
+      {/* Top spacer for fixed site Navbar */}
+      <div className="relative z-10 h-20 sm:h-24 shrink-0" aria-hidden="true" />
+
+      {/* Hero Copy: vertically centered on mobile, bottom-centered on md+ */}
+      <div className="relative z-10 flex-1 flex items-center md:items-end justify-center px-4 sm:px-6 pb-8 md:pb-12 lg:pb-14 min-h-0">
+        <div className="flex flex-col items-center text-center max-w-[900px] 2xl:max-w-[980px] w-full">
+          {/* Two-line masked H1 */}
+          <h1 className="flex flex-col items-center text-center text-[#0f172a] font-semibold tracking-[-0.045em] leading-[1.12] text-[30px] sm:text-[42px] md:text-[48px] xl:text-[54px] 2xl:text-[62px]">
+            <span
+              className="hero-appear hero-appear--mask block overflow-hidden px-[0.12em] pt-[0.06em] pb-[0.1em]"
+              style={{ ["--d" as string]: "0.10s" }}
             >
-              {BRAND_LETTERS.map((letter, idx) => (
-                <span
-                  key={`${letter}-${idx}`}
-                  style={{ animationDelay: `${120 + idx * 75}ms` }}
-                  className="inline-block font-heading font-black leading-none tracking-[-0.02em] text-[15.5vw] sm:text-[15vw] lg:text-[15.2vw] text-[#101063] animate-letter-slide-in opacity-0 select-none"
-                >
-                  {letter}
-                </span>
-              ))}
-            </div>
-          </div>
+              Your marketing is drifting.
+            </span>
+            <span
+              className="hero-appear hero-appear--mask block overflow-hidden px-[0.12em] pt-[0.06em] pb-[0.14em]"
+              style={{ ["--d" as string]: "0.16s" }}
+            >
+              We bring it{" "}
+              <em className="hero-vesper-em">into orbit.</em>
+            </span>
+          </h1>
 
-          <style jsx>{`
-            @keyframes letterSlideIn {
-              0% {
-                opacity: 0;
-                transform: translate3d(0, 115%, 0);
-              }
-              100% {
-                opacity: 1;
-                transform: translate3d(0, 0, 0);
-              }
-            }
-            .animate-letter-slide-in {
-              animation: letterSlideIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            }
-          `}</style>
-        </div>
-      )}
-
-      {/* ==================================================================== */}
-      {/* 2. STICKY HERO SECTION (ATTACHED BELOW INTRO, RISES TO TOP 0)        */}
-      {/* ==================================================================== */}
-      <section
-        id="hero"
-        className={`sticky top-0 z-0 w-full h-[100dvh] min-h-[640px] flex items-center justify-center bg-white overflow-hidden transition-transform duration-[2400ms] ease-[cubic-bezier(0.32,0.72,0,1)] ${revealPhase === "letters"
-            ? "translate-y-[100dvh] will-change-transform"
-            : revealPhase === "moveToTop"
-              ? "translate-y-0 will-change-transform"
-              : ""
-          }`}
-      >
-        {/* CELESTIAL BACKGROUND BANNER */}
-        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden select-none">
-          <div
-            ref={bgImageRef}
-            className="relative w-full h-full animate-celestial-drift origin-bottom will-change-transform"
+          {/* Lede */}
+          <p
+            className="hero-appear hero-appear--soft max-w-[470px] 2xl:max-w-[540px] mt-4 sm:mt-[18px] text-[#475569] text-[14.5px] sm:text-[16px] 2xl:text-[18px] font-normal leading-[1.55] tracking-[-0.015em]"
+            style={{
+              ["--d" as string]: "0.22s",
+              animationDuration: "0.55s",
+            }}
           >
-            <Image
-              src="/2d9b0edc-3651-4bae-b2e7-1d024722e466.webp"
-              alt="Orbiverse Celestial Orbit Banner"
-              fill
-              priority
-              quality={95}
-              className="object-cover object-bottom md:object-[center_bottom] filter brightness-[1.03] contrast-[1.01]"
+            Your ads, SEO and social each report a win, but sales stay flat. We run every
+            channel as one team, measured on one number:{" "}
+            <strong className="font-semibold text-[#101063]">your revenue.</strong>
+          </p>
+
+          {/* Actions: always single line on mobile & desktop */}
+          <div className="mt-6 sm:mt-[26px] flex flex-row flex-nowrap items-center justify-center gap-2 sm:gap-2.5 w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={() => openCtaModal("Hero")}
+              className="hero-appear hero-appear--btn hero-btn-glass hero-btn-solid shrink-0 h-[42px] 2xl:h-[48px] px-3.5 sm:px-[18px] text-[12.5px] sm:text-[13.5px] 2xl:text-[15px]"
+              style={{ ["--d" as string]: "0.28s" }}
+            >
+              Get your free Drift Audit
+            </button>
+
+            <a
+              href="#about"
+              className="hero-appear hero-appear--side hero-btn-glass hero-btn-ghost shrink-0 h-[42px] 2xl:h-[48px] px-3.5 sm:px-[18px] text-[12.5px] sm:text-[13.5px] 2xl:text-[15px]"
+              style={{ ["--d" as string]: "0.34s" }}
+            >
+              See how it works
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom 3-Stat Footer Bar (hidden on mobile) */}
+      <footer className="relative z-10 hidden md:flex w-full flex-row items-center justify-between gap-6 px-9 lg:px-[72px] pb-7 text-[#1e293b]">
+        {/* Stat 1: Dual-pill workflow icon */}
+        <div
+          className="hero-appear hero-appear--stat inline-flex items-center gap-[14px] text-[14.5px] sm:text-[13.5px] 2xl:text-[15px] font-medium tracking-[-0.015em] md:whitespace-nowrap"
+          style={{ ["--d" as string]: "0.36s" }}
+        >
+          <svg
+            className="w-5 h-5 2xl:w-[22px] 2xl:h-[22px] shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="orbStatPillA" x1="3" y1="2" x2="14" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#101063" stopOpacity="0.95" />
+                <stop offset="100%" stopColor="#B0E0E6" stopOpacity="0.85" />
+              </linearGradient>
+              <linearGradient id="orbStatPillB" x1="3" y1="2" x2="14" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#B0E0E6" stopOpacity="0.85" />
+                <stop offset="100%" stopColor="#101063" stopOpacity="0.95" />
+              </linearGradient>
+            </defs>
+            <rect x="3.4" y="2.6" width="7.2" height="18.8" rx="3.6" fill="url(#orbStatPillA)" />
+            <rect x="13.4" y="2.6" width="7.2" height="18.8" rx="3.6" fill="url(#orbStatPillB)" />
+            <rect x="9.2" y="10.9" width="5.6" height="2.2" rx="1.1" fill="#101063" />
+          </svg>
+          <span>Brand, SEO &amp; paid ads unified</span>
+        </div>
+
+        {/* Stat 2: Brand blue rounded tile */}
+        <div
+          className="hero-appear hero-appear--stat inline-flex items-center gap-[14px] text-[14.5px] sm:text-[13.5px] 2xl:text-[15px] font-medium tracking-[-0.015em] md:whitespace-nowrap"
+          style={{ ["--d" as string]: "0.42s" }}
+        >
+          <svg
+            className="w-5 h-5 2xl:w-[22px] 2xl:h-[22px] shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect x="2.4" y="2.4" width="19.2" height="19.2" rx="6.2" fill="#101063" />
+            <path
+              d="M12 7.1v7.4M8.15 12.35L12 16.2l3.85-3.85"
+              stroke="#B0E0E6"
+              strokeWidth="1.85"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
-          </div>
-
-          {/* Luminous light atmosphere in upper center for crisp headline & description legibility */}
-          <div className="absolute inset-0 bg-radial-[circle_at_50%_40%] from-white/95 via-white/70 to-transparent pointer-events-none" />
-
-          {/* Top fade for navbar integration */}
-          <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-white/90 via-white/50 to-transparent" />
-
-          {/* Bottom Seamless Blend */}
-          <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-white via-white/70 to-transparent" />
+          </svg>
+          <span>92% reduction in wasted ad spend</span>
         </div>
 
-        {/* HERO CONTENT (PERFECTLY CENTERED ON MOBILE & DESKTOP) */}
-        <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 md:pt-32 pb-12 sm:pb-16 flex flex-col items-center justify-center text-center">
-          <div
-            ref={textContainerRef}
-            className="w-full max-w-4xl lg:max-w-5xl flex flex-col items-center justify-center text-center mx-auto will-change-transform"
+        {/* Stat 3: Three avatars in brand palette */}
+        <div
+          className="hero-appear hero-appear--stat inline-flex items-center gap-[14px] text-[14.5px] sm:text-[13.5px] 2xl:text-[15px] font-medium tracking-[-0.015em] md:whitespace-nowrap"
+          style={{ ["--d" as string]: "0.48s" }}
+        >
+          <svg
+            className="w-[38px] h-[21px] 2xl:w-[45px] 2xl:h-[24px] shrink-0"
+            viewBox="0 0 40 22"
+            fill="none"
+            aria-hidden="true"
           >
-            {/* BADGE: ● Performance-led growth agency */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-slate-300 bg-white/80 text-[13px] sm:text-[13.5px] font-semibold text-slate-700 mb-5 sm:mb-7 animate-fade-in-up backdrop-blur-md shadow-2xs">
-              <span className="w-2 h-2 rounded-full bg-[#101063]" />
-              <span>Performance-led growth agency</span>
-            </div>
+            <circle cx="10.2" cy="11" r="9.2" fill="#101063" />
+            <polygon points="6.6,9.2 8.2,6.4 9.8,9.2" fill="#ffffff" />
+            <polygon points="10.6,9.2 12.2,6.4 13.8,9.2" fill="#ffffff" />
+            <ellipse cx="10.2" cy="12.1" rx="4.15" ry="3.7" fill="#ffffff" />
+            <circle cx="8.8" cy="11.6" r="0.7" fill="#101063" />
+            <circle cx="11.6" cy="11.6" r="0.7" fill="#101063" />
 
-            {/* HEADLINE: IMPACTFUL BIG SIZE ON MOBILE (36px-40px), 100% DEAD CENTERED */}
-            <h1 className="font-heading font-black tracking-[-0.035em] leading-[1.1] sm:leading-[1.04] text-[36px] xs:text-[40px] sm:text-[48px] md:text-[58px] lg:text-[70px] mb-6 sm:mb-8 animate-title-rise w-full text-center flex flex-col items-center justify-center px-1">
-              <span className="block text-center text-slate-950 mx-auto w-full">
-                Your marketing is drifting.
-              </span>
-              <span className="inline-flex items-center justify-center flex-wrap sm:flex-nowrap gap-x-2 text-[#101063] mt-1.5 sm:mt-2.5 text-center mx-auto">
-                <span>We bring it into </span>
-                <span className="relative inline-block">
-                  <span className="relative z-10">orbit.</span>
+            <circle cx="20.2" cy="11" r="9.2" fill="#B0E0E6" />
+            <circle cx="18.1" cy="10.1" r="1.7" fill="#101063" />
+            <circle cx="22.3" cy="10.1" r="1.7" fill="#101063" />
+            <ellipse cx="20.2" cy="12.2" rx="1.1" ry="0.7" fill="#101063" />
+            <path
+              d="M18.3 13.9c.6.85 1.3 1.25 1.9 1.25s1.3-.4 1.9-1.25"
+              stroke="#101063"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
 
-                  {/* REAL CELESTIAL ORBIT ANIMATION */}
-                  <svg
-                    viewBox="0 0 260 100"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="absolute -top-3.5 -bottom-3.5 -left-3 -right-3 sm:-top-4 sm:-bottom-4 sm:-left-4 sm:-right-4 w-[calc(100%+24px)] sm:w-[calc(100%+32px)] h-[calc(100%+28px)] sm:h-[calc(100%+32px)] pointer-events-none -rotate-2 overflow-visible"
-                    aria-hidden="true"
-                  >
-                    <defs>
-                      <linearGradient id="orbitTrackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#101063" stopOpacity="0.85" />
-                        <stop offset="35%" stopColor="#2563eb" stopOpacity="0.45" />
-                        <stop offset="70%" stopColor="#3b82f6" stopOpacity="0.9" />
-                        <stop offset="100%" stopColor="#1d4ed8" stopOpacity="0.6" />
-                      </linearGradient>
-
-                      <filter id="satelliteGlow" x="-50%" y="-50%" width="200%" height="200%">
-                        <feGaussianBlur stdDeviation="3.5" result="blur" />
-                        <feMerge>
-                          <feMergeNode in="blur" />
-                          <feMergeNode in="blur" />
-                          <feMergeNode in="SourceGraphic" />
-                        </feMerge>
-                      </filter>
-                    </defs>
-
-                    {/* 1. Base Elliptical Orbit Track */}
-                    <path
-                      d="M 236 50 C 236 74 186 92 125 92 C 60 92 14 74 14 50 C 14 26 62 8 125 8 C 188 8 234 26 235 48"
-                      stroke="url(#orbitTrackGrad)"
-                      strokeWidth="2.4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="opacity-80"
-                    />
-
-                    {/* 2. Fast Celestial Energy Beam flowing along track */}
-                    <path
-                      d="M 236 50 C 236 74 186 92 125 92 C 60 92 14 74 14 50 C 14 26 62 8 125 8 C 188 8 234 26 235 48"
-                      stroke="#2563eb"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                      strokeDasharray="50 440"
-                      className="animate-orbit-beam"
-                    />
-
-                    {/* 3. Trailing Particle 2 */}
-                    <g>
-                      <animateMotion
-                        dur="3.8s"
-                        begin="-0.22s"
-                        repeatCount="indefinite"
-                        rotate="auto"
-                        path="M 236 50 C 236 74 186 92 125 92 C 60 92 14 74 14 50 C 14 26 62 8 125 8 C 188 8 234 26 235 48"
-                      />
-                      <circle r="1.8" fill="#60a5fa" opacity="0.45" />
-                    </g>
-
-                    {/* 4. Trailing Particle 1 */}
-                    <g>
-                      <animateMotion
-                        dur="3.8s"
-                        begin="-0.1s"
-                        repeatCount="indefinite"
-                        rotate="auto"
-                        path="M 236 50 C 236 74 186 92 125 92 C 60 92 14 74 14 50 C 14 26 62 8 125 8 C 188 8 234 26 235 48"
-                      />
-                      <circle r="2.8" fill="#2563eb" opacity="0.75" />
-                    </g>
-
-                    {/* 5. Main Orbiting Satellite / Planet with radiant glow */}
-                    <g>
-                      <animateMotion
-                        dur="3.8s"
-                        repeatCount="indefinite"
-                        rotate="auto"
-                        path="M 236 50 C 236 74 186 92 125 92 C 60 92 14 74 14 50 C 14 26 62 8 125 8 C 188 8 234 26 235 48"
-                      />
-                      <circle r="10" fill="#93c5fd" opacity="0.35" filter="url(#satelliteGlow)" />
-                      <circle r="4.6" fill="#101063" />
-                      <circle r="2.2" fill="#ffffff" />
-                    </g>
-                  </svg>
-                </span>
-              </span>
-            </h1>
-
-            {/* BODY TEXT, CENTERED (HIGH-CONTRAST & PROPERLY VISIBLE) */}
-            <p className="text-base sm:text-lg md:text-xl text-slate-800 font-medium leading-relaxed max-w-2xl mx-auto mb-8 sm:mb-10 text-center drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)]">
-              Your ads, SEO and social each report a win, but sales stay flat.{" "}
-              <br className="hidden sm:inline" />
-              We run every channel as one team, measured on one number:{" "}
-              <strong className="font-extrabold text-slate-950 underline decoration-[#101063]/40 decoration-2 underline-offset-4">
-                your revenue.
-              </strong>
-            </p>
-
-            {/* CTAS: OPENS POPUP FOR AUDIT */}
-            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mx-auto">
-              <button
-                type="button"
-                onClick={() => openCtaModal("Hero")}
-                className="inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-[#101063] hover:bg-[#0b0b47] text-white font-bold text-[15.5px] sm:text-base shadow-[0_4px_16px_rgba(16,27,150,0.25)] hover:shadow-[0_6px_22px_rgba(16,27,150,0.35)] transition-all duration-200 active:scale-[0.99] cursor-pointer"
-              >
-                Get your free Drift Audit
-              </button>
-
-              <a
-                href="#about"
-                className="inline-flex items-center gap-1.5 text-slate-800 font-semibold text-[15.5px] sm:text-base hover:text-[#101063] transition-colors group cursor-pointer px-3 py-2"
-              >
-                <span>See how it works</span>
-                <span className="group-hover:translate-y-0.5 transition-transform text-lg">
-                  &darr;
-                </span>
-              </a>
-            </div>
-          </div>
+            <circle cx="30.2" cy="11" r="9.2" fill="#101063" />
+            <text
+              x="30.2"
+              y="15.1"
+              textAnchor="middle"
+              fill="#B0E0E6"
+              fontFamily="Inter, system-ui, sans-serif"
+              fontWeight="700"
+              fontSize="12.5"
+            >
+              o
+            </text>
+          </svg>
+          <span>180+ growth campaigns launched</span>
         </div>
-      </section>
-    </>
+      </footer>
+    </section>
   );
 }
