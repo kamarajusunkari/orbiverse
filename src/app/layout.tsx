@@ -66,10 +66,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className="light scroll-smooth" data-theme="light" style={{ colorScheme: "light" }}>
+    <html lang="en" suppressHydrationWarning data-theme="light" className="light">
       <head>
         <meta name="google-site-verification" content="Pm34b14te6yib84I0Vr1gS8oUY9v4TiA543Ab6WZ9zY" />
-        <meta name="color-scheme" content="light" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -78,13 +77,13 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,300..900&family=Playfair+Display:ital,wght@0,600;1,400;1,600;1,700&family=Poppins:wght@500;600;700;800&family=Questrial&display=swap"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400;1,600&family=Poppins:wght@500;600;700;800&family=Questrial&display=swap"
           rel="stylesheet"
         />
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-screen flex flex-col antialiased selection:bg-[#B0E0E6] selection:text-[#101063] bg-white text-black overflow-x-clip w-full relative"
+        className="min-h-screen flex flex-col antialiased selection:bg-[#DCD5FF] selection:text-[#101014] overflow-x-clip w-full relative"
       >
         <ScrollRevealInit />
         <CtaModal />

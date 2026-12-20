@@ -2,18 +2,20 @@
 
 import React from "react";
 import Image from "next/image";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import HeroSection from "@/components/HeroSection";
-import AboutSection from "@/components/AboutSection";
-import CaseStudiesSection from "@/components/CaseStudiesSection";
-import ProcessSection from "@/components/ProcessSection";
-import ToolsUsedSection from "@/components/ToolsUsedSection";
+import { ArrowRight } from "lucide-react";
+import LenisProvider from "@/components/redesign/LenisProvider";
+import OrbitPreloader from "@/components/redesign/OrbitPreloader";
+import OrbitNavbar from "@/components/redesign/OrbitNavbar";
+import OrbitHeroStage from "@/components/redesign/OrbitHeroStage";
+import IntroOrbitSection from "@/components/redesign/IntroOrbitSection";
 import ServicesStackSection from "@/components/ServicesStackSection";
+import CaseStudiesSection from "@/components/CaseStudiesSection";
+import ToolsUsedSection from "@/components/ToolsUsedSection";
+import ProcessSection from "@/components/ProcessSection";
+import WorkWithUsToggleSection from "@/components/WorkWithUsToggleSection";
 import FAQAccordion from "@/components/FAQAccordion";
 import CtaSection from "@/components/CtaSection";
-import WorkWithUsToggleSection from "@/components/WorkWithUsToggleSection";
-import { ArrowRight } from "lucide-react";
+import Footer from "@/components/Footer";
 import { openCtaModal } from "@/components/CtaModal";
 
 const HOMEPAGE_JSON_LD = {
@@ -56,32 +58,28 @@ const HOMEPAGE_JSON_LD = {
 
 export default function Home() {
   return (
-    <>
+    <LenisProvider>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(HOMEPAGE_JSON_LD) }}
       />
-      <Navbar />
 
-      <main className="flex-1 relative overflow-x-clip w-full">
-        {/* IMMERSIVE HERO SECTION WITH PRELOADER (STICKY) */}
-        <HeroSection />
+      <OrbitPreloader />
+      <OrbitNavbar />
 
-        {/* CONTENT CURTAIN: SLIDES UP OVER STICKY HERO (PURE LIGHT THEME) */}
-        <div className="relative z-10 bg-white">
-          {/* ABOUT US SECTION (SECTION 2 - MATCHING REFERENCE IMAGE) */}
-          <AboutSection />
+      <main className="flex-1 relative overflow-x-clip w-full bg-[var(--bg-color)] text-[var(--text-main)]">
+        {/* NEW ORBIT REDESIGN: UP TO SELECTED CLIENTS */}
+        <OrbitHeroStage />
+        <IntroOrbitSection />
 
-          {/* SERVICES STACKING CARDS SECTION (MATCHING REFERENCE DESIGN & STACK ANIMATION) */}
+        {/* RESTORED PREVIOUS SECTIONS */}
+        <div id="old-sections" className="relative z-10 bg-white text-black">
           <ServicesStackSection />
 
-          {/* PROVEN IMPACT & CASE STUDIES MARQUEE CAROUSEL */}
           <CaseStudiesSection />
 
-          {/* TOOLS WE USE / INTEGRATIONS CATALOG (CLAY GLASSMORPHISM STYLE) */}
           <ToolsUsedSection />
 
-          {/* AGILE 5-PHASE EXECUTION METHODOLOGY */}
           <ProcessSection />
 
           {/* BOLD AGENCY BANNER */}
@@ -114,18 +112,15 @@ export default function Home() {
             </div>
           </section>
 
-          {/* WHEN PEOPLE DO / DON'T WORK WITH US (INTERACTIVE TOGGLE SECTION) */}
           <WorkWithUsToggleSection />
 
-          {/* FAQ ACCORDION */}
           <FAQAccordion />
 
-          {/* CTA BANNER (ABOVE FOOTER) */}
           <CtaSection />
         </div>
       </main>
 
       <Footer />
-    </>
+    </LenisProvider>
   );
 }

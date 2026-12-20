@@ -1,0 +1,41 @@
+#hero {
+  --radius: min(22vw, max(195px, 33svh));
+  padding-block: 82px 24px;
+}
+.orbit-stage { min-height: calc(var(--radius) * 2.52); }
+.orbit-copy h1 { font-size: calc(var(--radius) * .255); letter-spacing: -.055em; }
+.orbit-copy p {
+  margin-top: calc(var(--radius) * .06);
+  font-size: clamp(12px, calc(var(--radius) * .056), 18px);
+  line-height: 1.35;
+}
+.orbit-actions { margin-top: calc(var(--radius) * .07); }
+.orbit-actions button:first-child { background: #dcd5ff; color: #15131b; box-shadow: none; }
+.orbit-actions button:first-child:hover { background: #6845ff; color: white; }
+#hero > div:last-child { padding-inline: 36px 148px; }
+#hero > div:last-child > p { position:absolute; left:50%; transform:translateX(-50%); }
+@media (width < 1024px) {
+  #hero { --radius: min(38vw, max(185px, calc((100svh - 212px) / 2.52))); }
+  .orbit-stage { margin-bottom: 12px; }
+  #hero > div:last-child { padding-inline: 36px 155px; }
+  #hero > div:last-child > p { display:none; }
+}
+@media (width < 640px) {
+  #hero { --radius: min(39vw, max(135px, 28svh)); padding-bottom: 32px; }
+  .orbit-copy p { max-width: calc(var(--radius) * 1.29); }
+
+
+  .orbit-copy p { font-size:clamp(11px,3vw,14px); }
+  .orbit-copy { position:static; }
+  .orbit-actions { position:absolute; top:100%; margin-top:12px; }
+  .orbit-stage { flex:none; margin-block:auto; padding-block:0; }
+  #hero .orbit-stage + div { margin-top:85px; }
+  #hero > div:last-child { padding-inline:0; align-items:flex-start; padding-left:40px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  body:has([aria-label="Loading Orbiverse"]) #hero .hero-word-reveal { animation:none; }
+  body:not(:has([aria-label="Loading Orbiverse"])) #hero .orbit-counter > * {
+    animation: orbit-arrive .65s cubic-bezier(.22,1,.36,1) backwards;
+  }
+  @keyframes orbit-arrive { from { opacity:0; scale:.55; } }
+}
