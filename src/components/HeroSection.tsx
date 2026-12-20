@@ -113,35 +113,70 @@ export default function HeroSection() {
         </defs>
       </svg>
 
-      {/* White & Sky-Blue shaded animated video layer */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-white"
-        style={{ transform: "translateZ(0)", willChange: "transform" }}
-      >
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          controls={false}
-          disablePictureInPicture
-          preload="auto"
-          aria-hidden="true"
-          className="w-full h-full object-cover object-center opacity-90"
+      {/* White & Sky-Blue animated background */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-white">
+        {/* Always-visible GPU-accelerated sky-blue drifting glow & orbital rings (instant on mobile & desktop, never blank) */}
+        <div
+          className="hero-sky-orb-a absolute -top-24 -left-24 w-[420px] h-[420px] sm:w-[560px] sm:h-[560px] rounded-full"
           style={{
-            filter: "url(#hero-sky-blue)",
-            WebkitFilter: "url(#hero-sky-blue)",
+            background:
+              "radial-gradient(circle, rgba(56,189,248,0.42) 0%, rgba(176,224,230,0.28) 42%, rgba(255,255,255,0) 72%)",
+          }}
+        />
+        <div
+          className="hero-sky-orb-b absolute -bottom-28 -right-24 w-[460px] h-[460px] sm:w-[620px] sm:h-[620px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(14,165,233,0.34) 0%, rgba(125,211,252,0.24) 45%, rgba(255,255,255,0) 74%)",
+          }}
+        />
+
+        {/* Rotating sky-blue orbital arcs (crisp geometric motion on mobile) */}
+        <div
+          className="hero-orbit-ring-slow md:hidden absolute top-1/2 left-1/2 w-[360px] h-[360px] rounded-full border border-[#38bdf8]/35"
+          style={{
+            boxShadow: "0 0 60px rgba(56,189,248,0.20), inset 0 0 40px rgba(176,224,230,0.18)",
           }}
         >
-          <source src={HERO_VIDEO_URL} type="video/mp4" />
-        </video>
+          <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#38bdf8] shadow-[0_0_16px_rgba(56,189,248,0.9)]" />
+        </div>
+        <div
+          className="hero-orbit-ring-rev md:hidden absolute top-1/2 left-1/2 w-[500px] h-[500px] rounded-full border border-dashed border-[#0ea5e9]/25"
+        >
+          <span className="absolute bottom-6 right-16 w-2.5 h-2.5 rounded-full bg-[#7dd3fc] shadow-[0_0_14px_rgba(125,211,252,0.9)]" />
+        </div>
+
+        {/* Desktop video layer with SVG feColorMatrix sky-blue colorization */}
+        <div
+          className="hidden md:block absolute inset-0"
+          style={{ transform: "translateZ(0)", willChange: "transform" }}
+        >
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls={false}
+            disablePictureInPicture
+            preload="auto"
+            aria-hidden="true"
+            className="w-full h-full object-cover object-center opacity-85"
+            style={{
+              filter: "url(#hero-sky-blue)",
+              WebkitFilter: "url(#hero-sky-blue)",
+            }}
+          >
+            <source src={HERO_VIDEO_URL} type="video/mp4" />
+          </video>
+        </div>
+
         {/* Soft white radial wash around edges so text stays crisp */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 85% 75% at 50% 45%, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.50) 100%)",
+              "radial-gradient(ellipse 85% 75% at 50% 45%, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.48) 100%)",
           }}
         />
       </div>

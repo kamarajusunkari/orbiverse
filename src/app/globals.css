@@ -456,6 +456,53 @@ h1, h2, h3, h4, .font-heading {
   to { opacity: 1; filter: blur(0); }
 }
 
+@keyframes hero-sky-drift-a {
+  0%, 100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.12);
+    opacity: 0.9;
+  }
+}
+
+@keyframes hero-sky-drift-b {
+  0%, 100% {
+    transform: translate3d(6%, 5%, 0) scale(1.05);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(-8%, -6%, 0) scale(0.95);
+    opacity: 0.85;
+  }
+}
+
+@keyframes hero-orbit-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.hero-sky-orb-a {
+  animation: hero-sky-drift-a 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-sky-orb-b {
+  animation: hero-sky-drift-b 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-orbit-ring-slow {
+  animation: hero-orbit-spin 26s linear infinite;
+  will-change: transform;
+}
+
+.hero-orbit-ring-rev {
+  animation: hero-orbit-spin 34s linear infinite reverse;
+  will-change: transform;
+}
+
 .hero-btn-glass {
   position: relative;
   isolation: isolate;
@@ -517,7 +564,11 @@ h1, h2, h3, h4, .font-heading {
 @media (prefers-reduced-motion: reduce) {
   .hero-appear,
   .hero-vesper-em,
-  .hero-badge-star {
+  .hero-badge-star,
+  .hero-sky-orb-a,
+  .hero-sky-orb-b,
+  .hero-orbit-ring-slow,
+  .hero-orbit-ring-rev {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
