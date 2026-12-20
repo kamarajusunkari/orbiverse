@@ -15,19 +15,48 @@ export default function HeroSection() {
     window.dispatchEvent(new CustomEvent("orbiverse:logo-settled"));
 
     const video = videoRef.current;
+    const cleanups: Array<() => void> = [];
+
     if (video) {
+      // Ensure HTML attributes exist before playback attempts (iOS Safari/Android Chrome autoplay policy)
+      video.defaultMuted = true;
       video.muted = true;
-      const playPromise = video.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {});
-      }
+      video.playsInline = true;
+      video.setAttribute("muted", "");
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
+
+      const attemptPlay = () => {
+        if (!video) return;
+        video.muted = true;
+        const p = video.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {});
+        }
+      };
+
+      attemptPlay();
+      video.addEventListener("loadeddata", attemptPlay);
+      video.addEventListener("canplay", attemptPlay);
+      window.addEventListener("touchstart", attemptPlay, { passive: true, once: true });
+      window.addEventListener("pointerdown", attemptPlay, { passive: true, once: true });
+
+      cleanups.push(() => {
+        video.removeEventListener("loadeddata", attemptPlay);
+        video.removeEventListener("canplay", attemptPlay);
+        window.removeEventListener("touchstart", attemptPlay);
+        window.removeEventListener("pointerdown", attemptPlay);
+      });
     }
 
     const root = sectionRef.current;
-    if (!root) return;
+    if (!root) {
+      return () => {
+        cleanups.forEach((fn) => fn());
+      };
+    }
 
     const appearEls = Array.from(root.querySelectorAll<HTMLElement>(".hero-appear"));
-    const cleanups: Array<() => void> = [];
 
     appearEls.forEach((el) => {
       const onEnd = () => el.classList.add("is-in");
@@ -69,25 +98,50 @@ export default function HeroSection() {
         color: "#101063",
       }}
     >
-      {/* White & Sky-Blue shaded animated video layer (direct CSS filter for mobile GPU compatibility) */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-white">
+      {/* SVG ColorMatrix filter: maps dark video background -> pure #ffffff and bright motion -> vivid sky blue (#1fadfa) with zero grey */}
+      <svg
+        className="pointer-events-none fixed -left-[9999px] top-0 w-px h-px opacity-0"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="hero-sky-blue" colorInterpolationFilters="sRGB">
+            <feColorMatrix
+              type="matrix"
+              values="-0.187 -0.629 -0.064 0 1 -0.068 -0.229 -0.023 0 1 -0.004 -0.014 -0.002 0 1 0 0 0 1 0"
+            />
+          </filter>
+        </defs>
+      </svg>
+
+      {/* White & Sky-Blue shaded animated video layer */}
+      <div
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-white"
+        style={{ transform: "translateZ(0)", willChange: "transform" }}
+      >
         <video
           ref={videoRef}
-          src={HERO_VIDEO_URL}
           autoPlay
           muted
           loop
           playsInline
+          controls={false}
+          disablePictureInPicture
           preload="auto"
           aria-hidden="true"
-          className="w-full h-full object-cover object-center grayscale invert contrast-[0.78] brightness-[1.35] sepia saturate-[4] hue-rotate-[175deg] opacity-75"
-        />
+          className="w-full h-full object-cover object-center opacity-90"
+          style={{
+            filter: "url(#hero-sky-blue)",
+            WebkitFilter: "url(#hero-sky-blue)",
+          }}
+        >
+          <source src={HERO_VIDEO_URL} type="video/mp4" />
+        </video>
         {/* Soft white radial wash around edges so text stays crisp */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 85% 75% at 50% 45%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.55) 100%)",
+              "radial-gradient(ellipse 85% 75% at 50% 45%, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.50) 100%)",
           }}
         />
       </div>
