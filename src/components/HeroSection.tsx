@@ -8,10 +8,20 @@ const HERO_VIDEO_URL =
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     window.dispatchEvent(new CustomEvent("orbiverse:intro-ready"));
     window.dispatchEvent(new CustomEvent("orbiverse:logo-settled"));
+
+    const video = videoRef.current;
+    if (video) {
+      video.muted = true;
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {});
+      }
+    }
 
     const root = sectionRef.current;
     if (!root) return;
@@ -59,22 +69,26 @@ export default function HeroSection() {
         color: "#101063",
       }}
     >
-      {/* White & Sky-Blue shaded animated video layer */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden isolate bg-white">
+      {/* White & Sky-Blue shaded animated video layer (direct CSS filter for mobile GPU compatibility) */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-white">
         <video
+          ref={videoRef}
           src={HERO_VIDEO_URL}
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           aria-hidden="true"
-          className="w-full h-full object-cover object-center grayscale invert contrast-125 brightness-110"
+          className="w-full h-full object-cover object-center grayscale invert contrast-[0.78] brightness-[1.35] sepia saturate-[4] hue-rotate-[175deg] opacity-75"
         />
-        {/* Screen sky-blue over the inverted video so dark motion turns pure sky blue while white stays white */}
+        {/* Soft white radial wash around edges so text stays crisp */}
         <div
-          className="absolute inset-0 pointer-events-none mix-blend-screen"
-          style={{ backgroundColor: "#38bdf8" }}
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse 85% 75% at 50% 45%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.55) 100%)",
+          }}
         />
       </div>
 
